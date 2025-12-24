@@ -228,8 +228,17 @@ const jsonLd = [
     {
       "@type": "VideoObject",
       "name": "Jóvenes de Playa del Carmen ganan medallas en nacional de Muay Thai",
+      "description": "Local news coverage of The Union's victory at the National Muay Thai competition.",
+      // Mandatory field for Rich Snippets
+      "uploadDate": "2023-12-11T08:00:00-06:00", 
+      // YouTube ID is JCDjKkB3llQ, we use the high-res thumbnail link
+      "thumbnailUrl": [
+        "https://img.youtube.com/vi/JCDjKkB3llQ/maxresdefault.jpg",
+        "https://img.youtube.com/vi/JCDjKkB3llQ/sddefault.jpg"
+      ],
       "url": "https://www.youtube.com/watch?v=JCDjKkB3IlQ",
-      "description": "Local news coverage of The Union's victory at the National Muay Thai competition."
+      "embedUrl": "https://www.youtube.com/watch?v=JCDjKkB3IlQ",
+      "contentUrl": "https://www.youtube.com/watch?v=JCDjKkB3IlQ"
     },
     {
       "@type": "Article",
