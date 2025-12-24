@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   // Title: Appears in the browser tab and the big blue link on Google. (Max 60 chars)
   title: "The Union: Old-School Muay Thai & Boxing | Playa del Carmen",
   // Description: The gray text under the link on Google. (Max 160 chars)
-  description: "Train Old-School Muay Thai & Boxing with Coach Big Mike in Playa del Carmen. Authentic combat sports for athletes & beginners visiting the Riviera Maya. Est. 2012.",
+  description: "Train Old-School Muay Thai & Boxing with Coach Big Mike in Playa del Carmen. Authentic combat sports for athletes & beginners visiting the Riviera Maya.",
   // KEYWORDS:
   // While Google Ranking ignores this, smaller search engines and directories 
   // still scan it. Good for specific niche categorization.
@@ -151,23 +151,23 @@ export const metadata: Metadata = {
 const jsonLd = [
   // ENTITY 1: THE PHYSICAL GYM
   {
-  "@context": "https://schema.org",
-  "@type": "SportsActivityLocation", // Precise type for a Gym
+    "@context": "https://schema.org",
+    "@type": "SportsActivityLocation", // Precise type for a Gym
   // CORE IDENTITY
   // The Goal: This is what you want to rank for now.
   "name": "The Union Muay Thai & Boxing Gym",
   // The Bridge: These link your old identities to the new one.
   "alternateName": [
-    "The Union",                      // Common colloquial name
+    "THE UNION",                      // Common colloquial name
+    "theunionpdc",                     // Matches the Twitter/Insta handle (people search this!)
     "The Union PDC",                  // Most common legacy name
-    "The Union. pdc",                 // Matches specific legacy social handle
+    "The union. pdc",                 // Matches specific legacy social handle
     "The Union Muay Thai Boxing Gym",  // Common colloquial name
-    "The Union Muay Thai Playa del Carmen", // Strong SEO variation
-    "TheUnionPDC"                     // Matches the Twitter/Insta handle (people search this!)
+    "The Union Muay Thai Playa del Carmen" // Strong SEO variation
   ],
-    "description": "Old-School Muay Thai & Boxing Gym in Playa del Carmen. Located on 10th Avenue (between 42nd and 44th Street), just 1 block West of the famous 5th Avenue strip. Home of the Loco Fighters.",
+  "description": "Old-School Muay Thai & Boxing Gym in Playa del Carmen. Located on 10th Avenue (between 42nd and 44th Street), just 1 block West of the famous 5th Avenue strip. Home of the Loco Fighters.",
   // URL & CONTACT
-  "@id": "https://theunionmuaythaiboxing.com",
+  "@id": "https://theunionmuaythaiboxing.com/#gym",
   "url": "https://theunionmuaythaiboxing.com",
   "telephone": "+52 984 147 4454",
   "email": "theunionpdc@gmail.com",
@@ -198,105 +198,175 @@ const jsonLd = [
     { "@type": "City", "name": "Puerto Aventuras" },
     { "@type": "AdministrativeArea", "name": "Quintana Roo" }
   ],
- // PEOPLE & EXPERTISE
- // MIKE (The Expert Coach)
-"founder": {
-  "@type": "Person",
-  "name": "Miguel \"Big Mike\" Valdez",
-  "jobTitle": "Head Coach",
-  // Mike's skills are pure combat sports & instruction
-  "knowsAbout": ["Muay Thai", "Boxing", "Kickboxing", "Physical Fitness", "Combat Sports", "Fight Strategy", "Strength Conditioning"]
-},
-// JEFFERSON (The Hybrid Operator)
-"member": {
-  "@type": "Person",
-  "name": "Jefferson G. Sanchez",
-  "jobTitle": "Digital Strategist & Fight Team",
-  "url": "https://jeffersonsanchez.com",
-  // Your skills mix Business Strategy AND Fighting
-  "knowsAbout": ["Business Strategy", "Web Development", "Digital Operations", "Muay Thai", "Combat Sports"],
-"sameAs": [
-        "https://www.linkedin.com/in/jeffersonsanchez/",
-        "https://github.com/jefferson-g-sanchez",
-        "https://www.crunchbase.com/person/jefferson-sanchez-4ef2",
-        "https://jeffersonsanchez.com/",
-        "https://scholar.google.com/citations?user=VuwniGQAAAAJ",
-        "https://orcid.org/0009-0004-9437-0498",
-        "https://mit.academia.edu/jeffersonsanchez",
-        "https://ess.umich.edu/about/alumni/",
-        "https://stackoverflow.com/users/32021322/jefferson-g-sanchez",
-        "https://www.indiehackers.com/jeffersonsanchez",
-        "https://medium.com/@jeffersongustavosanchez",        
-        "https://www.instagram.com/jfsnchz/",
-        "https://x.com/mrjfsnchz",
-        "https://www.youtube.com/@jefferson.sanchez"
-      ]
-},
-// THE GYM (The Business Entity)
-// This list applies to the BRAND itself
-    "knowsAbout": [
-      "Muay Thai",
-      "Boxing",
-      "Kickboxing",
-      "Physical Fitness",
-      "Combat Sports",
-      "Strength and Conditioning"
-    ],
-// SOCIAL PROFILES (SameAs)
-// Connects the website to the official social media accounts.
-"sameAs": [
-    // --- ACTIVE ACCOUNTS (Current Handle: @theunionpdc) ---
-    // NOTE: If rebranding to @TheUnionMuayThaiBoxing later, update these URLs.
+  // EXTERNAL PROOF LINKS (SameAs / SubjectOf)
+  // Brand channels and profiles (Identity)
+  "sameAs": [
+    // Business Locations / Accounts
+    "https://www.instagram.com/explore/locations/544820919/", // Instagram Geotag/Location, updated if rebranded
+    "https://maps.google.com/maps?cid=10388853091040901055", // The CID (The "Social Security Number" for your Map Pin)
+    "https://www.google.com/search?q=The+Union+Muay+Thai+%26+Boxing+Gym&kgmid=/g/11b70k49wp", // The KGID (Google's internal "Brain" ID for your entity)
+    // --- Social Accounts ---
+    // NOTE: When rebranding to @TheUnionMuayThaiBoxing, update these URLs.
     "https://www.facebook.com/TheUnionMuayThaiPlayadelCarmen",
     "https://www.instagram.com/theunionpdc",
     "https://www.youtube.com/@theunionpdc2197",
     "https://www.tiktok.com/@the.union.pdc",
     "https://share.google/j3kfylytwcjeZiCxV",
     "https://www.pinterest.com/theunionplayadelcarmen/",
-    // --- DIRECTORIES ---
+    // --- Directories / Review Platforms ---
     "https://www.tripadvisor.com/Attraction_Review-g150812-d10394285-Reviews-The_Union-Playa_del_Carmen_Yucatan_Peninsula.html",
     "https://www.yelp.com/biz/the-union-pdc-playa-del-carmen",
     "https://the-union-3.wheree.com/",
     "https://www.yoys.mx/phone-52-9841474454-gimnasio-Playa-del-Carmen-MX308187.html",
-    // --- INACTIVE / FUTURE (Uncomment when active & handles updated) ---
+    // --- Inactive / Future (Uncomment when active & handles updated) ---
     // "https://www.threads.net/@theunionmuaythaiboxing", 
     // "https://x.com/theunionpdc", 
     // "https://www.linkedin.com/in/theunionmuaythaiboxing"
   ],
-    // IMAGES (Enhanced with SEO Captions)
-  // We use ImageObject here to give Google context about WHAT is in the photo.
-"image": [
-      {
-        "@type": "ImageObject",
-        "url": "https://theunionmuaythaiboxing.com/the-union-muay-thai-boxing-gym-hero.jpg",
-        "caption": "Main Training Floor and Ring at The Union Muay Thai Playa del Carmen",
-        "contentLocation": { "@type": "Place", "name": "Playa del Carmen, Mexico" }
-      },
-      {
-        "@type": "ImageObject",
-        "url": "https://theunionmuaythaiboxing.com/the-union-muay-thai-boxing-gym-logo.jpg",
-        "caption": "The Union Muay Thai & Boxing Gym Official Logo"
-      },
-      {
-        "@type": "ImageObject",
-        "url": "https://theunionmuaythaiboxing.com/the-union-exterior-parking-entrance-tiger-mural.jpg",
-        "caption": "Street view entrance of The Union Gym on 10th Avenue with Tiger Mural",
-        "contentLocation": { "@type": "Place", "name": "Playa del Carmen, Mexico" }
-      },
-      {
-        "@type": "ImageObject",
-        "url": "https://theunionmuaythaiboxing.com/the-union-coach-big-mike.jpg",
-        "caption": "Head Coach Big Mike Valdez training fighters",
-        "contentLocation": { "@type": "Place", "name": "Playa del Carmen, Mexico" }
-      }
-    ],
-    // REVIEWS
-    "review": [
-      { "@type": "Review", "author": { "@type": "Person", "name": "Google User" }, "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "reviewBody": "Best gym in Playa. Old school vibes." },
-      { "@type": "Review", "author": { "@type": "Person", "name": "Facebook User" }, "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "reviewBody": "Big Mike is a legend. Real training." },
-      { "@type": "Review", "author": { "@type": "Person", "name": "TripAdvisor User" }, "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "reviewBody": "Authentic Muay Thai. No fluff." },
-      { "@type": "Review", "author": { "@type": "Person", "name": "Yelp User" }, "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "reviewBody": "Great community, hard work." }
+  "subjectOf": [
+    // Editorial and news (social validation)
+    {
+      "@type": "VideoObject",
+      "name": "Jóvenes de Playa del Carmen ganan medallas en nacional de Muay Thai",
+      "url": "https://www.youtube.com/watch?v=JCDjKkB3IlQ",
+      "description": "Local news coverage of The Union's victory at the National Muay Thai competition."
+    },
+    {
+      "@type": "Article",
+      "headline": "The Union Gym: Playa's Best Place for Boxing",
+      "author": { "@type": "Organization", "name": "Everything Playa Del Carmen" },
+      "url": "https://everythingplayadelcarmen.com/the-union-gym-playas-best-place-for-boxing/"
+    },
+    {
+      "@type": "Article",
+      "headline": "The Ultimate Guide to the Best Gyms in Playa del Carmen",
+      "author": { "@type": "Person", "name": "Tulum Personal Trainer" },
+      "url": "https://www.tulumpersonaltrainer.com/post/the-ultimate-guide-to-the-best-gyms-in-playa-del-carmen"
+    }
+  ],
+  // SOCIAL PROOF
+  // Summary of real-world stats
+  "aggregateRating": {
+      "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "bestRating": "5",
+    "worstRating": "1",
+    "reviewCount": "485" 
+  },
+  // Individual reviews that support the summary above
+  "review": [
+    { 
+      "@type": "Review", 
+      "author": { "@type": "Person", "name": "Niam Patel" }, 
+      "reviewRating": { "@type": "Rating", "ratingValue": "5" }, 
+      "reviewBody": "Great gym. Big Mike fought out of Fairtex gym for 14 years under Philip Wong, and trained with more golden age fighters than I can count, so what he teaches is legit. Learned so much at this gym - always a few fighters knocking about too which is great, as there's always decent training partners about. Don't let that put you off if you're a beginner though, loads of people new to the sport come as well. If you're in Playa and want to train real Muay Thai, this is your spot.",
+      "publisher": { "@type": "Organization", "name": "Google Business Profile" },
+      "url": "https://share.google/qJfNQVVoCFlGdRJsC"
+    },
+    { 
+      "@type": "Review", 
+      "author": { "@type": "Person", "name": "AYE-1 DV" }, 
+      "reviewRating": { "@type": "Rating", "ratingValue": "5" }, 
+      "reviewBody": "The Union is the Muay Thai HOT SPOT in Playa Del Carmen!!! Big Mike is a SUPER LEGIT Trainer! I stopped in and got the day pass, 1hour of Muay Thai and 1hour of boxing, left the spot feeling like a world champion!!!",
+      "publisher": { "@type": "Organization", "name": "Google Business Profile" },
+      "url": "https://share.google/nS8u3ColDay2Si9VK"
+    },
+    { 
+      "@type": "Review", 
+      "author": { "@type": "Person", "name": "Brenda V." }, 
+      "reviewRating": { "@type": "Rating", "ratingValue": "5" }, 
+      "reviewBody": "The Union! El Mejoy Gym! Vine a mexico buscando mejorar mis tecnicas y a aprender mucho sobre muay thai y esta fue la mejor eleccion que hice! en the union encontre familia! es hermoso todo lo que se comparte! todo lo que se aprende dia a dia! y como te impulsan a ser mejor! la verdad agradezco muchisimo estar entrenando en esta academia y agradezco muchisimo a mike porque es un excelente coach!🖤",
+      "publisher": { "@type": "Organization", "name": "TripAdvisor" },
+      "url": "https://www.tripadvisor.com/Attraction_Review-g150812-d10394285-Reviews-The_Union-Playa_del_Carmen_Yucatan_Peninsula.html"
+    },
+    { 
+      "@type": "Review", 
+      "author": { "@type": "Person", "name": "Brandon L." }, 
+      "reviewRating": { "@type": "Rating", "ratingValue": "5" }, 
+      "reviewBody": "Awesome Muay Thai Gym. Great great great Muay Thai and boxing gym in Playa. It's a solid place to take classes, learn some Muay Thai and make friends. Classes are fun and Mike, the owner has a sense of humor. He makes classes fun. Very clean and sanitary gym too. I'd highly recommend you check this place out!",
+      "publisher": { "@type": "Organization", "name": "TripAdvisor" },
+      "url": "https://www.tripadvisor.com/Attraction_Review-g150812-d10394285-Reviews-The_Union-Playa_del_Carmen_Yucatan_Peninsula.html"
+    },
+    { 
+      "@type": "Review", 
+      "author": { "@type": "Person", "name": "Antonine M." }, 
+      "reviewRating": { "@type": "Rating", "ratingValue": "5" }, 
+      "reviewBody": "Muy buen lugar para aprender el Muay Thai en Playa del Carmen 👌🏼 Recomendado para todo nivel, Big Mike es un gran coach apasionado por su trabajo",
+      "publisher": { "@type": "Organization", "name": "Google Business Profile" },
+      "url": "https://share.google/PN97GirSRnpevvj9H"
+    }
+  ],
+  // PEOPLE & EXPERTISE
+  // Mike (The Expert Coach)
+  "founder": {
+    "@type": "Person",
+    "name": "Miguel \"Big Mike\" Valdez",
+    "jobTitle": "Head Coach",
+    // Mike's skills are pure combat sports & instruction
+    "knowsAbout": ["Muay Thai", "Boxing", "Kickboxing", "Physical Fitness", "Combat Sports", "Fight Strategy", "Strength Conditioning"]
+  },
+  // JEFFERSON (The Hybrid Operator)
+  "member": {
+    "@type": "Person",
+    "name": "Jefferson G. Sanchez",
+    "jobTitle": "Digital Strategist & Fight Team",
+    "url": "https://jeffersonsanchez.com",
+    // Your skills mix Business Strategy AND Fighting
+    "knowsAbout": ["Business Strategy", "Web Development", "Digital Operations", "Muay Thai", "Combat Sports"],
+    "sameAs": [
+      "https://www.linkedin.com/in/jeffersonsanchez/",
+      "https://github.com/jefferson-g-sanchez",
+      "https://www.crunchbase.com/person/jefferson-sanchez-4ef2",
+      "https://jeffersonsanchez.com/",
+      "https://scholar.google.com/citations?user=VuwniGQAAAAJ",
+      "https://orcid.org/0009-0004-9437-0498",
+      "https://mit.academia.edu/jeffersonsanchez",
+      "https://ess.umich.edu/about/alumni/",
+      "https://stackoverflow.com/users/32021322/jefferson-g-sanchez",
+      "https://www.indiehackers.com/jeffersonsanchez",
+      "https://medium.com/@jeffersongustavosanchez",        
+      "https://www.instagram.com/jfsnchz/",
+      "https://x.com/mrjfsnchz",
+      "https://www.youtube.com/@jefferson.sanchez"
     ]
+  },
+  // THE GYM (The Business Entity)
+  // This list applies to the BRAND itself
+  "knowsAbout": [
+    "Muay Thai",
+    "Boxing",
+    "Kickboxing",
+    "Physical Fitness",
+    "Combat Sports",
+    "Strength and Conditioning"
+  ],
+  // IMAGES (Enhanced with SEO Captions)
+  // We use ImageObject here to give Google context about WHAT is in the photo.
+  "image": [
+    {
+      "@type": "ImageObject",
+      "url": "https://theunionmuaythaiboxing.com/the-union-muay-thai-boxing-gym-hero.jpg",
+      "caption": "Main Training Floor and Ring at The Union Muay Thai Playa del Carmen",
+      "contentLocation": { "@type": "Place", "name": "Playa del Carmen, Mexico" }
+    },
+    {
+      "@type": "ImageObject",
+      "url": "https://theunionmuaythaiboxing.com/the-union-muay-thai-boxing-gym-logo.jpg",
+      "caption": "The Union Muay Thai & Boxing Gym Official Logo"
+    },
+    {
+      "@type": "ImageObject",
+      "url": "https://theunionmuaythaiboxing.com/the-union-exterior-parking-entrance-tiger-mural.jpg",
+      "caption": "Street view entrance of The Union Gym on 10th Avenue with Tiger Mural",
+      "contentLocation": { "@type": "Place", "name": "Playa del Carmen, Mexico" }
+    },
+    {
+      "@type": "ImageObject",
+      "url": "https://theunionmuaythaiboxing.com/the-union-smoker-bunkerd-fairtex-faphimai-coach-big-mike.jpg",
+      "caption": "Head Coach Big Mike Valdez training fighters",
+      "contentLocation": { "@type": "Place", "name": "Playa del Carmen, Mexico" }
+    }
+  ]
   },
   // ENTITY 2: THE WEBSITE (Your Creative Credit)
   {
