@@ -1,18 +1,49 @@
+/* -------------------------------------------------------------------------- */
+/* TAILWIND DIRECTIVES (The Engine)                                           */
+/* -------------------------------------------------------------------------- */
+/* "base": Resets browser defaults (removes ugly margins, makes fonts consistent) */
 @tailwind base;
+/* "components": Loads plugin styles (if any) */
 @tailwind components;
+/* "utilities": Loads the massive list of classes like 'flex', 'pt-4', 'text-center' */
 @tailwind utilities;
-
+/* -------------------------------------------------------------------------- */
+/* GLOBAL VARIABLES (The Control Panel)                                       */
+/* -------------------------------------------------------------------------- */
 :root {
+  /* We define colors as RGB numbers so we can easily add opacity later if needed. */
+  /* 255, 255, 255 = Pure White Text */
   --foreground-rgb: 255, 255, 255;
+  /* 10, 10, 10 = Soft Black (Better for eyes than 0,0,0) */
   --background-start-rgb: 10, 10, 10;
   --background-end-rgb: 10, 10, 10;
 }
-
-body {
-  color: rgb(var(--foreground-rgb));
-  background: rgb(var(--background-start-rgb));
-}
-
+/* -------------------------------------------------------------------------- */
+/* DOCUMENT DEFAULTS (The Canvas)                                             */
+/* -------------------------------------------------------------------------- */
 html {
+  /* CRITICAL: Makes anchor links (e.g. #contact) slide down smoothly */
   scroll-behavior: smooth;
+}
+body {
+  /* Apply the variables defined in :root */
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-start-rgb)); 
+  /* PRO TIP: Font Smoothing */
+  /* Makes white text on black backgrounds look crisp on iPhones/Macs */
+  /* Without this, text can look "fuzzy" or overly bold */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+/* -------------------------------------------------------------------------- */
+/* UTILITIES (Custom Helper Classes)                                          */
+/* -------------------------------------------------------------------------- */
+/* Helper to hide the scrollbar on the Review Marquee */
+/* (We want it to scroll, but we don't want to see the ugly grey bar) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
 }

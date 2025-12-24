@@ -1,42 +1,473 @@
+// app/layout.tsx
+// -----------------------------------------------------------------------------
+// IMPORTS
+// -----------------------------------------------------------------------------
+// Imports the "Rulebook" for SEO tags from Next.js.
+// This allows TypeScript to check your spelling (e.g. 'title' vs 'titel') 
+// and gives you autocomplete options for OpenGraph and Twitter cards.
+// Metadata: Provides strict typing for SEO tags (prevents typos like 'titel').
 import type { Metadata } from "next";
+// Google Fonts: We load these from Vercel's optimized CDN.
 import { Inter, Teko } from "next/font/google";
+// Local Font: Loads your custom "Los Banditos" file from /app/fonts.
 import localFont from "next/font/local";
+// Script: Optimized loader for 3rd party tools (GA4, Pixel) so they don't slow down the page.
+import Script from "next/script";
+// Globals: The "Laws of Physics" for the site (Tailwind directives, scroll behavior).
 import "./globals.css";
-
-// 1. Google Fonts
+// -----------------------------------------------------------------------------
+// FONT CONFIGURATION
+// -----------------------------------------------------------------------------
+// GOOGLE FONT: TEKO (Headings/UI)
+// We specify weights to ensure we only download what we need. Maps to 'font-teko'.
+// 'variable' creates a CSS tag (--font-teko) that Tailwind looks for in tailwind.config.ts.
 const teko = Teko({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-teko",
 });
-
+// GOOGLE FONT: INTER (Body Text)
+// Inter is a "Variable Font", so it automatically includes all weights 
+// without us listing them. It is optimized for high readability. Maps to 'font-inter'.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
 });
-
-// 2. Your Local Font (Los Banditos)
+// LOCAL FONT: IFC LOS BANDITOS (Brand/Accent)
+// This loads the raw .ttf file from your /app/fonts/ folder.
+// 'display: swap' is crucial: it shows a fallback font immediately 
+// so the user doesn't stare at invisible text while this file downloads.
 const banditos = localFont({
   src: "./fonts/ifc_los_banditos.ttf",
   variable: "--font-banditos",
-  display: "swap",
+  display: "swap", 
+  // NOTE: Currently using this for H1/H2 headers to maximize the "Old School" vibe.
+  // We may revert H2 to Teko later if Banditos is too hard to read on mobile.
 });
-
+// -----------------------------------------------------------------------------
+// SEO METADATA
+// -----------------------------------------------------------------------------
+// EXPORT: Next.js looks for this specific named export 'metadata'
+// to automatically generate the <head> HTML tags (Title, Meta Description, etc.).
+// TYPE: ': Metadata' enforces strict rules so you don't make typos 
+// (e.g., it will flag an error if you type 'titel' instead of 'title').
+// SCOPE: Since this is in the Root Layout, these tags apply to the WHOLE site.
 export const metadata: Metadata = {
+  // BASE URL:
+  // Next.js needs this to turn relative paths (like '/image.jpg') into 
+  // absolute URLs (like 'https://site.com/image.jpg') for SEO tags.
+  metadataBase: new URL('https://jfsnchz.com'), // TODO: Change to https://theunionmuaythaiboxing.com for prod
+  //  CORE SEO:
+  // Title: Appears in the browser tab and the big blue link on Google. (Max 60 chars)
   title: "The Union: Old-School Muay Thai & Boxing | Playa del Carmen",
-  description: "Train Old-School Muay Thai & Boxing with Coach Big Mike in Playa del Carmen",
+  // Description: The gray text under the link on Google. (Max 160 chars)
+  description: "Train Old-School Muay Thai & Boxing with Coach Big Mike in Playa del Carmen. Authentic combat sports for athletes & beginners visiting the Riviera Maya. Est. 2012.",
+  // KEYWORDS:
+  // While Google Ranking ignores this, smaller search engines and directories 
+  // still scan it. Good for specific niche categorization.
+  keywords: [
+    "Muay Thai Playa del Carmen", 
+    "Boxing Gym Mexico", 
+    "Kickboxing Riviera Maya", 
+    "Coach Big Mike", 
+    "Coach Miguel Valdez", 
+    "Boxeo Playa del Carmen", 
+    "Escuela de Boxeo", 
+    "Muay Thai México", 
+    "Artes Marciales Quintana Roo", 
+    "Thai Boxing Mexico", 
+    "Self Defense Classes", 
+    "Combat Sports Gym", 
+    "Kids Boxing Playa del Carmen", 
+    "Beginner Muay Thai", 
+    "Fight Camp"
+  ],
+  // OPEN GRAPH (Social Sharing):
+  // This controls how your link looks when shared on Facebook, WhatsApp, LinkedIn, iMessage.
+  openGraph: {
+    title: "The Union: Old-School Muay Thai & Boxing | Playa del Carmen",
+    description: "Authentic combat sports in Playa del Carmen. Home of the Loco Fighters.",
+    siteName: 'The Union Muay Thai & Boxing',
+    // The image people see in the link preview. MUST be 1200x630px for best results.
+    images: [
+      {
+        url: '/the-union-muay-thai-boxing-gym-og-image.jpg', // 1200x630px
+        width: 1200,
+        height: 630,
+        alt: 'The Union Muay Thai Gym Ring and Logo', // Update alt text
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  // TWITTER / X CARD:
+  // Specifically controls the preview on X (Twitter).
+  // 'summary_large_image' ensures you get the big photo card, not a tiny thumbnail.
+  twitter: {
+    card: 'summary_large_image',
+    title: "The Union: Old-School Muay Thai & Boxing",
+    description: "Authentic combat sports in Playa del Carmen.",
+    images: ['/the-union-muay-thai-boxing-gym-og-image.jpg'],
+  },
+  // ICONS:
+  // Controls the tiny logos in the browser.
+  icons: {
+    // The "Old School" fallback (browsers find this automatically if in /public, but listing it is safe)
+    shortcut: '/favicon.ico',
+    // The "Modern" High-Res Icon (Your specific JPG)
+    icon: '/the-union-muay-thai-boxing-gym-favicon.jpg',
+    // The iPhone/iPad Home Screen Icon
+    apple: '/apple-touch-icon.png',
+  },
+// --------------------------------------------------------------------
+// OWNERSHIP VERIFICATION TAGS (DNS METHOD RECOMMENDED)
+// --------------------------------------------------------------------
+// We have commented this out. It is cleaner to verify via DNS (Namecheap).
+// If you must use Meta Tags, uncomment the lines below and paste your IDs.
+// Next.js automatically turns these into <meta name="..." content="..." /> tags.
+// Replace the text inside the quotes ("...") with your actual codes.
+  /*
+  verification: {
+    // Google Search Console (HTML Tag method)
+    google: "Paste_Your_GSC_ID_Here",
+    
+    // Other Services (Bing/Yahoo,Ahrefs, Pinterest, Facebook, TikTok, LinkedIn, Yandex)
+    other: {
+      "msvalidate.01": "Paste_Your_Bing_ID_Here",
+      "ahrefs-site-verification": "Paste_Your_Ahrefs_ID_Here", 
+      "p:domain_verify": "Paste_Your_Pinterest_ID_Here", 
+      "facebook-domain-verification": "Paste_Your_Facebook_ID_Here", 
+      "tiktok-site-verification": "Paste_Your_TikTok_ID_Here", 
+      "linkedin-site-verification": "Paste_Your_LinkedIn_ID_Here", 
+      "yandex-verification": "Paste_Your_Yandex_ID_Here", // For Russian/Eastern Euro Tourists
+    },
+  },
+  */
 };
-
+// -----------------------------------------------------------------------------
+// JSON-LD SCHEMA / STRUCTURED DATA
+// -----------------------------------------------------------------------------
+// This helps Google "understand" the business (Address, Reviews, Socials).
+const jsonLd = [
+  // ENTITY 1: THE PHYSICAL GYM
+  {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation", // Precise type for a Gym
+  // CORE IDENTITY
+  // The Goal: This is what you want to rank for now.
+  "name": "The Union Muay Thai & Boxing Gym",
+  // The Bridge: These link your old identities to the new one.
+  "alternateName": [
+    "The Union",                      // Common colloquial name
+    "The Union PDC",                  // Most common legacy name
+    "The Union. pdc",                 // Matches specific legacy social handle
+    "The Union Muay Thai Boxing Gym",  // Common colloquial name
+    "The Union Muay Thai Playa del Carmen", // Strong SEO variation
+    "TheUnionPDC"                     // Matches the Twitter/Insta handle (people search this!)
+  ],
+    "description": "Old-School Muay Thai & Boxing Gym in Playa del Carmen. Located on 10th Avenue (between 42nd and 44th Street), just 1 block West of the famous 5th Avenue strip. Home of the Loco Fighters.",
+  // URL & CONTACT
+  "@id": "https://theunionmuaythaiboxing.com",
+  "url": "https://theunionmuaythaiboxing.com",
+  "telephone": "+52 984 147 4454",
+  "email": "theunionpdc@gmail.com",
+  // BUSINESS DETAILS
+  "priceRange": "$$", // $$ = Standard Professional Rates (Not Budget $, Not Luxury $$$)
+  // ADDRESS (Must match Google Business Profile EXACTLY)
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Mza 144 Lte 12, 10 Avenida Nte., Zazil-ha", 
+    "addressLocality": "Playa del Carmen",
+    "addressRegion": "Quintana Roo",
+    "postalCode": "77710",
+    "addressCountry": "MX",
+  },
+  // MAP COORDINATES (Pins the location precisely)
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 20.637535,
+    "longitude": -87.0657154,
+  },
+  // SERVICE AREA (Crucial for capturing traffic from nearby cities)
+  "areaServed": [
+    { "@type": "City", "name": "Playa del Carmen" },
+    { "@type": "City", "name": "Tulum" },
+    { "@type": "City", "name": "Cancun" },
+    { "@type": "City", "name": "Cozumel" },
+    { "@type": "City", "name": "Puerto Morelos" },
+    { "@type": "City", "name": "Puerto Aventuras" },
+    { "@type": "AdministrativeArea", "name": "Quintana Roo" }
+  ],
+ // PEOPLE & EXPERTISE
+ // MIKE (The Expert Coach)
+"founder": {
+  "@type": "Person",
+  "name": "Miguel \"Big Mike\" Valdez",
+  "jobTitle": "Head Coach",
+  // Mike's skills are pure combat sports & instruction
+  "knowsAbout": ["Muay Thai", "Boxing", "Kickboxing", "Physical Fitness", "Combat Sports", "Fight Strategy", "Strength Conditioning"]
+},
+// JEFFERSON (The Hybrid Operator)
+"member": {
+  "@type": "Person",
+  "name": "Jefferson G. Sanchez",
+  "jobTitle": "Digital Strategist & Fight Team",
+  "url": "https://jeffersonsanchez.com",
+  // Your skills mix Business Strategy AND Fighting
+  "knowsAbout": ["Business Strategy", "Web Development", "Digital Operations", "Muay Thai", "Combat Sports"],
+"sameAs": [
+        "https://www.linkedin.com/in/jeffersonsanchez/",
+        "https://github.com/jefferson-g-sanchez",
+        "https://www.crunchbase.com/person/jefferson-sanchez-4ef2",
+        "https://jeffersonsanchez.com/",
+        "https://scholar.google.com/citations?user=VuwniGQAAAAJ",
+        "https://orcid.org/0009-0004-9437-0498",
+        "https://mit.academia.edu/jeffersonsanchez",
+        "https://ess.umich.edu/about/alumni/",
+        "https://stackoverflow.com/users/32021322/jefferson-g-sanchez",
+        "https://www.indiehackers.com/jeffersonsanchez",
+        "https://medium.com/@jeffersongustavosanchez",        
+        "https://www.instagram.com/jfsnchz/",
+        "https://x.com/mrjfsnchz",
+        "https://www.youtube.com/@jefferson.sanchez"
+      ]
+},
+// THE GYM (The Business Entity)
+// This list applies to the BRAND itself
+    "knowsAbout": [
+      "Muay Thai",
+      "Boxing",
+      "Kickboxing",
+      "Physical Fitness",
+      "Combat Sports",
+      "Strength and Conditioning"
+    ],
+// SOCIAL PROFILES (SameAs)
+// Connects the website to the official social media accounts.
+"sameAs": [
+    // --- ACTIVE ACCOUNTS (Current Handle: @theunionpdc) ---
+    // NOTE: If rebranding to @TheUnionMuayThaiBoxing later, update these URLs.
+    "https://www.facebook.com/TheUnionMuayThaiPlayadelCarmen",
+    "https://www.instagram.com/theunionpdc",
+    "https://www.youtube.com/@theunionpdc2197",
+    "https://www.tiktok.com/@the.union.pdc",
+    "https://share.google/j3kfylytwcjeZiCxV",
+    "https://www.pinterest.com/theunionplayadelcarmen/",
+    // --- DIRECTORIES ---
+    "https://www.tripadvisor.com/Attraction_Review-g150812-d10394285-Reviews-The_Union-Playa_del_Carmen_Yucatan_Peninsula.html",
+    "https://www.yelp.com/biz/the-union-pdc-playa-del-carmen",
+    "https://the-union-3.wheree.com/",
+    "https://www.yoys.mx/phone-52-9841474454-gimnasio-Playa-del-Carmen-MX308187.html",
+    // --- INACTIVE / FUTURE (Uncomment when active & handles updated) ---
+    // "https://www.threads.net/@theunionmuaythaiboxing", 
+    // "https://x.com/theunionpdc", 
+    // "https://www.linkedin.com/in/theunionmuaythaiboxing"
+  ],
+    // IMAGES (Enhanced with SEO Captions)
+  // We use ImageObject here to give Google context about WHAT is in the photo.
+"image": [
+      {
+        "@type": "ImageObject",
+        "url": "https://theunionmuaythaiboxing.com/the-union-muay-thai-boxing-gym-hero.jpg",
+        "caption": "Main Training Floor and Ring at The Union Muay Thai Playa del Carmen",
+        "contentLocation": { "@type": "Place", "name": "Playa del Carmen, Mexico" }
+      },
+      {
+        "@type": "ImageObject",
+        "url": "https://theunionmuaythaiboxing.com/the-union-muay-thai-boxing-gym-logo.jpg",
+        "caption": "The Union Muay Thai & Boxing Gym Official Logo"
+      },
+      {
+        "@type": "ImageObject",
+        "url": "https://theunionmuaythaiboxing.com/the-union-exterior-parking-entrance-tiger-mural.jpg",
+        "caption": "Street view entrance of The Union Gym on 10th Avenue with Tiger Mural",
+        "contentLocation": { "@type": "Place", "name": "Playa del Carmen, Mexico" }
+      },
+      {
+        "@type": "ImageObject",
+        "url": "https://theunionmuaythaiboxing.com/the-union-coach-big-mike.jpg",
+        "caption": "Head Coach Big Mike Valdez training fighters",
+        "contentLocation": { "@type": "Place", "name": "Playa del Carmen, Mexico" }
+      }
+    ],
+    // REVIEWS
+    "review": [
+      { "@type": "Review", "author": { "@type": "Person", "name": "Google User" }, "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "reviewBody": "Best gym in Playa. Old school vibes." },
+      { "@type": "Review", "author": { "@type": "Person", "name": "Facebook User" }, "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "reviewBody": "Big Mike is a legend. Real training." },
+      { "@type": "Review", "author": { "@type": "Person", "name": "TripAdvisor User" }, "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "reviewBody": "Authentic Muay Thai. No fluff." },
+      { "@type": "Review", "author": { "@type": "Person", "name": "Yelp User" }, "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "reviewBody": "Great community, hard work." }
+    ]
+  },
+  // ENTITY 2: THE WEBSITE (Your Creative Credit)
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "The Union Muay Thai Official Site",
+    "url": "https://theunionmuaythaiboxing.com",
+    // Links this site to the main topic (The Gym)
+    "about": {
+      "@id": "https://theunionmuaythaiboxing.com"
+    },
+    // YOUR DIGITAL CREDIT
+    "creator": {
+      "@type": "Person",
+      "name": "Jefferson G. Sanchez",
+      "url": "https://jeffersonsanchez.com",
+      "jobTitle": "Creative Technologist",
+      "sameAs": [
+        "https://www.linkedin.com/in/jeffersonsanchex",
+        "https://github.com/jefferson-g-sanchez",
+        "https://www.crunchbase.com/person/jefferson-sanchez-4ef2",
+        "https://scholar.google.com/citations?user=VuwniGQAAAAJ",
+        "https://orcid.org/0009-0004-9437-0498"
+      ]
+    }
+  }
+];
+// -----------------------------------------------------------------------------
+//  ROOT LAYOUT COMPONENT
+// -----------------------------------------------------------------------------
+// This is the "Shell" of your application. It wraps every single page.
+// It is responsible for global settings like Fonts, Scroll Behavior, and Analytics.
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
+    // <html lang="en">: Essential for accessibility (screen readers).
+    // className="scroll-smooth": Enables the nice gliding effect when clicking 
+    // Anchor Links in the Navbar (e.g., clicking "Location" slides down instead of snapping).
     <html lang="en" className="scroll-smooth">
       <body
+        // CLASSNAME EXPLAINED:
+        // 1. Font Variables: Injects our 3 fonts (${teko}, ${inter}, ${banditos}) as CSS variables.
+        // 2. font-sans: Sets Inter as the default font for body text.
+        // 3. bg-neutral-950: Sets the global "Dark Mode" background color.
+        // 4. text-neutral-50: Sets the global "Off-White" text color.
+        // 5. antialiased: Makes fonts look sharper on Mac/iOS screens.
         className={`${teko.variable} ${inter.variable} ${banditos.variable} font-sans bg-neutral-950 text-neutral-50 antialiased`}
       >
+        {/* 
+        -----------------------------------------------------------------------------
+        JSON-LD INJECTION
+        -----------------------------------------------------------------------------
+        We use 'dangerouslySetInnerHTML' to inject the JSON object directly into the HTML.
+        This allows Google to read our Business Info, Socials, and Address instantly.
+        */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {/* 
+        -----------------------------------------------------------------------------
+        ANALYTICS & TRACKING SCRIPTS
+        -----------------------------------------------------------------------------
+        STRATEGY: strategy="afterInteractive"
+        This tells Next.js: "Load the page visual content FIRST, then load these scripts."
+        This ensures your "Largest Contentful Paint" (LCP) score stays high (Green).
+        
+        NOTE: All scripts below are currently COMMENTED OUT ({/* ... * /}).
+        To enable a script, remove the surrounding curly braces and asterisks.
+        */}
+        
+        {/* Google Analytics 4 (Traffic & User Behavior) */}
+        {/* 
+        <Script id="ga4" strategy="afterInteractive">
+          {`
+            // window.dataLayer = window.dataLayer || [];
+            // function gtag(){dataLayer.push(arguments);}
+            // gtag('js', new Date());
+            // gtag('config', 'G-XXXXXXXXXX'); // <-- Replace with GA4 ID
+          `}
+        </Script>
+         */}
+
+        {/* Microsoft Clarity (Heatmaps & Session Recording) */}
+        {/* 
+        <Script id="clarity" strategy="afterInteractive">
+          {`
+            // (function(c,l,a,r,i,t,y){
+            //     c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            //     t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            //     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            // })(window, document, "clarity", "script", "YOUR_CLARITY_ID");
+          `}
+        </Script>
+        */}
+        {/* Meta Pixel (Facebook/Instagram Ads Tracking) */}
+        {/*
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {`
+            // !function(f,b,e,v,n,t,s)
+            // {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            // n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            // if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            // n.queue=[];t=b.createElement(e);t.async=!0;
+            // t.src=v;s=b.getElementsByTagName(e)[0];
+            // s.parentNode.insertBefore(t,s)}(window, document,'script',
+            // 'https://connect.facebook.net/en_US/fbevents.js');
+            // fbq('init', 'YOUR_PIXEL_ID');
+            // fbq('track', 'PageView');
+          `}
+        </Script>
+        */} 
+
+        {/* Pinterest Tag (Traffic from Pinterest) */}
+        {/*
+        <Script id="pinterest-tag" strategy="afterInteractive">
+          {`
+            // !function(e){if(!window.pintrk){window.pintrk = function () {
+            // window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var
+            // n=window.pintrk;n.queue=[],n.version="3.0";var
+            // t=document.createElement("script");t.async=!0,t.src=e;var
+            // r=document.getElementsByTagName("script")[0];
+            // r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
+            // pintrk('load', 'YOUR_PINTEREST_ID');
+            // pintrk('page');
+          `}
+        </Script>
+        */} 
+
+        {/* TikTok Pixel (For Fight Videos / Younger Demographic) */}
+        {/*
+        <Script id="tiktok-pixel" strategy="afterInteractive">
+          {`
+            // !function (w, d, t) {
+            //   w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+            //   ttq.load('YOUR_TIKTOK_PIXEL_ID');
+            //   ttq.page();
+            // }(window, document, 'ttq');
+          `}
+        </Script>
+        */} 
+
+        {/* LinkedIn Insight Tag (For Corporate/Business Targeting) */}
+        {/*
+        <Script id="linkedin-tag" strategy="afterInteractive">
+          {`
+            // _linkedin_partner_id = "YOUR_LINKEDIN_PARTNER_ID";
+            // window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+            // window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+            // (function(l) {
+            // if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
+            // window.lintrk.q=[]}
+            // var s = document.getElementsByTagName("script")[0];
+            // var b = document.createElement("script");
+            // b.type = "text/javascript";b.async = true;
+            // b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+            // s.parentNode.insertBefore(b, s);})(window.lintrk);
+          `}
+        </Script>
+        */} 
+        
+        {/* 
+        -----------------------------------------------------------------------------
+        PAGE CONTENT
+        -----------------------------------------------------------------------------
+        The {children} prop is where the content from 'app/page.tsx' is inserted.
+        Everything above this line (Navbar, Scripts, SEO) wraps around your page.
+        */}
         {children}
       </body>
     </html>
