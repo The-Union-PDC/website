@@ -115,7 +115,7 @@ export const metadata: Metadata = {
     // The "Old School" fallback (browsers find this automatically if in /public, but listing it is safe)
     shortcut: '/favicon.ico',
     // The "Modern" High-Res Icon (Your specific JPG)
-    icon: '/the-union-muay-thai-boxing-gym-favicon.jpg',
+    icon: '/images/the-union-muay-thai-boxing-gym-favicon.jpg',
     // The iPhone/iPad Home Screen Icon
     apple: '/apple-touch-icon.png',
   },
