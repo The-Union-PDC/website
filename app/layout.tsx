@@ -59,9 +59,9 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://jfsnchz.com'), // TODO: Change to https://theunionmuaythaiboxing.com for prod
   //  CORE SEO:
   // Title: Appears in the browser tab and the big blue link on Google. (Max 60 chars)
-  title: "The Union: Old-School Muay Thai & Boxing | Playa del Carmen",
+  title: "The Union Old-School Muay Thai & Boxing | Playa del Carmen",
   // Description: The gray text under the link on Google. (Max 160 chars)
-  description: "Train Old-School Muay Thai & Boxing with Coach Big Mike in Playa del Carmen. Authentic combat sports for athletes & beginners visiting the Riviera Maya.",
+  description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. All levels welcome. Near 5th Ave. Join the Loco Fighters!",
   // KEYWORDS:
   // While Google Ranking ignores this, smaller search engines and directories 
   // still scan it. Good for specific niche categorization.
@@ -85,9 +85,9 @@ export const metadata: Metadata = {
   // OPEN GRAPH (Social Sharing):
   // This controls how your link looks when shared on Facebook, WhatsApp, LinkedIn, iMessage.
   openGraph: {
-    title: "The Union: Old-School Muay Thai & Boxing | Playa del Carmen",
-    description: "Authentic combat sports in Playa del Carmen. Home of the Loco Fighters.",
-    siteName: 'The Union Muay Thai & Boxing',
+    title: "The Union: Old-School Muay Thai & Boxing 🥊",
+    description: "Authentic combat sports in Playa del Carmen. Home of the Loco Fighters. Train with Coach Big Mike.",
+    siteName: 'The Union Muay Thai & Boxing Gym',
     // The image people see in the link preview. MUST be 1200x630px for best results.
     images: [
       {
@@ -105,8 +105,8 @@ export const metadata: Metadata = {
   // 'summary_large_image' ensures you get the big photo card, not a tiny thumbnail.
   twitter: {
     card: 'summary_large_image',
-    title: "The Union: Old-School Muay Thai & Boxing",
-    description: "Authentic combat sports in Playa del Carmen.",
+    title: "The Union: Old-School Muay Thai & Boxing 🥊",
+    description: "Authentic combat sports in the heart of Playa del Carmen.",
     images: ['/the-union-muay-thai-boxing-gym-og-image.jpg'],
   },
   // ICONS:
@@ -162,6 +162,7 @@ const jsonLd = [
     "theunionpdc",                     // Matches the Twitter/Insta handle (people search this!)
     "The Union PDC",                  // Most common legacy name
     "The union. pdc",                 // Matches specific legacy social handle
+    "The union, Boxing gym",
     "The Union Muay Thai Boxing Gym",  // Common colloquial name
     "The Union Muay Thai Playa del Carmen" // Strong SEO variation
   ],
@@ -178,7 +179,7 @@ const jsonLd = [
     "@type": "PostalAddress",
     "streetAddress": "Mza 144 Lte 12, 10 Avenida Nte., Zazil-ha", 
     "addressLocality": "Playa del Carmen",
-    "addressRegion": "Quintana Roo",
+    "addressRegion": "Q.R.",
     "postalCode": "77710",
     "addressCountry": "MX",
   },
@@ -233,8 +234,8 @@ const jsonLd = [
       "uploadDate": "2023-12-11T08:00:00-06:00", 
       // YouTube ID is JCDjKkB3llQ, we use the high-res thumbnail link
       "thumbnailUrl": [
-        "https://img.youtube.com/vi/JCDjKkB3llQ/maxresdefault.jpg",
-        "https://img.youtube.com/vi/JCDjKkB3llQ/sddefault.jpg"
+            "https://i.ytimg.com/vi/JCDjKkB3llQ/maxresdefault.jpg",
+            "https://i.ytimg.com/vi/JCDjKkB3llQ/hqdefault.jpg"
       ],
       "url": "https://www.youtube.com/watch?v=JCDjKkB3IlQ",
       "embedUrl": "https://www.youtube.com/watch?v=JCDjKkB3IlQ",
@@ -243,14 +244,36 @@ const jsonLd = [
     {
       "@type": "Article",
       "headline": "The Union Gym: Playa's Best Place for Boxing",
-      "author": { "@type": "Organization", "name": "Everything Playa Del Carmen" },
-      "url": "https://everythingplayadelcarmen.com/the-union-gym-playas-best-place-for-boxing/"
+      "url": "https://everythingplayadelcarmen.com/the-union-gym-playas-best-place-for-boxing/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://everythingplayadelcarmen.com/wp-content/uploads/2015/09/SAM_1308-e1442500199200.jpg",
+        "width": 1200,
+        "height": 675,
+        "caption": "The Union boxing gym"
+      },
+      "author": { 
+        "@type": "Organization", 
+        "name": "Everything Playa Del Carmen",
+        "url": "https://everythingplayadelcarmen.com/"
+      }
     },
     {
       "@type": "Article",
       "headline": "The Ultimate Guide to the Best Gyms in Playa del Carmen",
-      "author": { "@type": "Person", "name": "Tulum Personal Trainer" },
-      "url": "https://www.tulumpersonaltrainer.com/post/the-ultimate-guide-to-the-best-gyms-in-playa-del-carmen"
+      "url": "https://www.tulumpersonaltrainer.com/post/the-ultimate-guide-to-the-best-gyms-in-playa-del-carmen",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://static.wixstatic.com/media/79304c_a87556343b0043b3aab02c902b8f9858~mv2.jpg/v1/fill/w_740,h_417,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/79304c_a87556343b0043b3aab02c902b8f9858~mv2.jpg",
+        "width": 1200,
+        "height": 800,
+        "caption": "The Union Gym interior - training area and mats"
+      },
+      "author": { 
+        "@type": "Person", 
+        "name": "Tulum Personal Trainer",
+        "url": "https://www.tulumpersonaltrainer.com/"
+      }
     }
   ],
   // SOCIAL PROOF
