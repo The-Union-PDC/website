@@ -86,7 +86,7 @@ export const metadata: Metadata = {
   // This controls how your link looks when shared on Facebook, WhatsApp, LinkedIn, iMessage.
   openGraph: {
     title: "The Union: Old-School Muay Thai & Boxing | Playa del Carmen",
-    description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels. Est. 2012.",
+    description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels.",
     url: 'https://www.jfsnchz.com', // Update to website https://theunionmuaythaiboxing.com for prod
     siteName: 'The Union Muay Thai & Boxing Gym',
     // The image people see in the link preview. MUST be 1200x630px for best results.
@@ -107,7 +107,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "The Union: Old-School Muay Thai & Boxing | Playa del Carmen",
-    description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels. Est. 2012.",
+    description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels.",
     images: ['/images/the-union-muay-thai-boxing-gym-og-image.jpg'],
   },
   // ICONS:
