@@ -234,8 +234,8 @@ const jsonLd = [
       "uploadDate": "2023-12-11T08:00:00-06:00", 
       // YouTube ID is JCDjKkB3llQ, we use the high-res thumbnail link
       "thumbnailUrl": [
-            "https://i.ytimg.com/vi/JCDjKkB3llQ/maxresdefault.jpg",
-            "https://i.ytimg.com/vi/JCDjKkB3llQ/hqdefault.jpg"
+            "https://i.ytimg.com/vi/JCDjKkB3IlQ/maxresdefault.jpg",
+            "https://i.ytimg.com/vi/JCDjKkB3IlQ/hqdefault.jpg"
       ],
       "url": "https://www.youtube.com/watch?v=JCDjKkB3IlQ",
       "embedUrl": "https://www.youtube.com/watch?v=JCDjKkB3IlQ",
