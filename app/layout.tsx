@@ -91,7 +91,7 @@ export const metadata: Metadata = {
     // The image people see in the link preview. MUST be 1200x630px for best results.
     images: [
       {
-        url: '/the-union-muay-thai-boxing-gym-og-image.jpg', // 1200x630px
+        url: '/images/the-union-muay-thai-boxing-gym-og-image.jpg', // 1200x630px
         width: 1200,
         height: 630,
         alt: 'The Union Muay Thai Gym Ring and Logo', // Update alt text
@@ -107,7 +107,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "The Union: Old-School Muay Thai & Boxing 🥊",
     description: "Authentic combat sports in the heart of Playa del Carmen.",
-    images: ['/the-union-muay-thai-boxing-gym-og-image.jpg'],
+    images: ['/images/the-union-muay-thai-boxing-gym-og-image.jpg'],
   },
   // ICONS:
   // Controls the tiny logos in the browser.
