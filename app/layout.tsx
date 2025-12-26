@@ -57,15 +57,28 @@ export const metadata: Metadata = {
   // Next.js needs this to turn relative paths (like '/image.jpg') into 
   // absolute URLs (like 'https://site.com/image.jpg') for SEO tags.
   metadataBase: new URL('https://jfsnchz.com'), // TODO: Change to https://theunionmuaythaiboxing.com for prod
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    nocache: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   //  CORE SEO:
   // Title: Appears in the browser tab and the big blue link on Google. (Max 60 chars)
   title: "The Union Old-School Muay Thai & Boxing | Playa del Carmen",
   // Description: The gray text under the link on Google. (Max 160 chars)
   description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. All levels welcome. Near 5th Ave. Join the Loco Fighters!",
   // Canonical URL
-  alternates: {
-    canonical: '/',
-  },
+
   // KEYWORDS:
   // While Google Ranking ignores this, smaller search engines and directories 
   // still scan it. Good for specific niche categorization.
@@ -79,7 +92,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Union: Old-School Muay Thai & Boxing | Playa del Carmen",
     description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels.",
-    url: 'https://www.jfsnchz.com', // Update to website https://theunionmuaythaiboxing.com for prod
+    url: 'https://jfsnchz.com', // Update to website https://theunionmuaythaiboxing.com for prod
     siteName: 'The Union Muay Thai & Boxing Gym',
     // The image people see in the link preview. MUST be 1200x630px for best results. 50-60 char title, 110-160 description, CTA/Headline.
     images: [
