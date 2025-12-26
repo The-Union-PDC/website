@@ -154,14 +154,18 @@ export const metadata: Metadata = {
 // JSON-LD SCHEMA / STRUCTURED DATA
 // -----------------------------------------------------------------------------
 // This helps Google "understand" the business (Address, Reviews, Socials).
-const jsonLd = [
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
   // ENTITY 1: THE PHYSICAL GYM
   {
-    "@context": "https://schema.org",
     "@type": "SportsActivityLocation", // Precise type for a Gym
   // CORE IDENTITY
   // The Goal: This is what you want to rank for now.
   "name": "The Union Muay Thai & Boxing Gym",
+  "@id": "https://theunionmuaythaiboxing.com/#gym",
+  "url": "https://theunionmuaythaiboxing.com",
+  "description": "Old-School Muay Thai & Boxing Gym in Playa del Carmen. Located on 10th Avenue (between 42nd and 44th Street), just 1 block West of the famous 5th Avenue strip. Home of the Loco Fighters.",
   // The Bridge: These link your old identities to the new one.
   "alternateName": [
     "THE UNION",                      // Common colloquial name
@@ -172,10 +176,7 @@ const jsonLd = [
     "The Union Muay Thai Boxing Gym",  // Common colloquial name
     "The Union Muay Thai Playa del Carmen" // Strong SEO variation
   ],
-  "description": "Old-School Muay Thai & Boxing Gym in Playa del Carmen. Located on 10th Avenue (between 42nd and 44th Street), just 1 block West of the famous 5th Avenue strip. Home of the Loco Fighters.",
   // URL & CONTACT
-  "@id": "https://theunionmuaythaiboxing.com/#gym",
-  "url": "https://theunionmuaythaiboxing.com",
   "telephone": "+529841474454",
   "email": "theunionpdc@gmail.com",
   "knowsLanguage": ["English", "Spanish", "Russian"], // Language capability without subdirectories
@@ -501,25 +502,10 @@ const jsonLd = [
     "name": "The Union Muay Thai Official Site",
     "url": "https://theunionmuaythaiboxing.com",
     "publisher": { "@id": "https://theunionmuaythaiboxing.com/#gym" },
+    "about": {"@id": "https://theunionmuaythaiboxing.com/#gym",},
+        // YOUR DIGITAL CREDIT
+    "creator": { "@id": "https://jeffersonsanchez.com/#person" },
     // Links this site to the main topic (The Gym)
-    "about": {
-      "@id": "https://theunionmuaythaiboxing.com/#gym",
-    },
-    // YOUR DIGITAL CREDIT
-    "creator": {
-      "@type": "Person",
-      "@id": "https://jeffersonsanchez.com/#person",
-      "name": "Jefferson G. Sanchez",
-      "url": "https://jeffersonsanchez.com",
-      "jobTitle": "Creative Technologist",
-      "sameAs": [
-        "https://www.linkedin.com/in/jeffersonsanchez",
-        "https://github.com/jefferson-g-sanchez",
-        "https://www.crunchbase.com/person/jefferson-sanchez-4ef2",
-        "https://scholar.google.com/citations?user=VuwniGQAAAAJ",
-        "https://orcid.org/0009-0004-9437-0498"
-      ]
-    }
   },
     // THE WEB PAGE (The home page)
     {
@@ -539,6 +525,7 @@ const jsonLd = [
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "name": "The Union Muay Thai & Boxing Gym FAQ",
   "mainEntity": [
     {
       "@type": "Question",
@@ -597,7 +584,8 @@ const jsonLd = [
     ]
   }
 }
-];
+]
+};
 // -----------------------------------------------------------------------------
 //  ROOT LAYOUT COMPONENT
 // -----------------------------------------------------------------------------
