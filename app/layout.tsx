@@ -38,7 +38,7 @@ const inter = Inter({
 // 'display: swap' is crucial: it shows a fallback font immediately 
 // so the user doesn't stare at invisible text while this file downloads.
 const banditos = localFont({
-  src: "./fonts/ifc_los_banditos.ttf",
+  src: "./fonts/ifc_los_banditos.woff2", // New optimized file
   variable: "--font-banditos",
   display: "swap", 
   // NOTE: Currently using this for H1/H2 headers to maximize the "Old School" vibe.
@@ -62,25 +62,17 @@ export const metadata: Metadata = {
   title: "The Union Old-School Muay Thai & Boxing | Playa del Carmen",
   // Description: The gray text under the link on Google. (Max 160 chars)
   description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. All levels welcome. Near 5th Ave. Join the Loco Fighters!",
+  // Canonical URL
+  alternates: {
+    canonical: '/',
+  },
   // KEYWORDS:
   // While Google Ranking ignores this, smaller search engines and directories 
   // still scan it. Good for specific niche categorization.
   keywords: [
-    "Muay Thai Playa del Carmen", 
-    "Boxing Gym Mexico", 
-    "Kickboxing Riviera Maya", 
-    "Coach Big Mike", 
-    "Coach Miguel Valdez", 
-    "Boxeo Playa del Carmen", 
-    "Escuela de Boxeo", 
-    "Muay Thai México", 
-    "Artes Marciales Quintana Roo", 
-    "Thai Boxing Mexico", 
-    "Self Defense Classes", 
-    "Combat Sports Gym", 
-    "Kids Boxing Playa del Carmen", 
-    "Beginner Muay Thai", 
-    "Fight Camp"
+    "Muay Thai Playa del Carmen", "Boxing Gym Mexico", "Kickboxing Riviera Maya", "Coach Big Mike", "Coach Miguel Valdez", "Boxeo Playa del Carmen", 
+    "Escuela de Boxeo", "Muay Thai México", "Artes Marciales Quintana Roo", "Thai Boxing Mexico", "Self Defense Classes", "Combat Sports Gym", 
+    "Kids Boxing Playa del Carmen", "Beginner Muay Thai", "Fight Camp"
   ],
   // OPEN GRAPH (Social Sharing):
   // This controls how your link looks when shared on Facebook, WhatsApp, LinkedIn, iMessage.
@@ -171,8 +163,9 @@ const jsonLd = [
   // URL & CONTACT
   "@id": "https://theunionmuaythaiboxing.com/#gym",
   "url": "https://theunionmuaythaiboxing.com",
-  "telephone": "+52 984 147 4454",
+  "telephone": "+529841474454",
   "email": "theunionpdc@gmail.com",
+  "knowsLanguage": ["English", "Spanish", "Russian"], // Language capability without subdirectories
   // BUSINESS DETAILS
   "priceRange": "$$", // $$ = Standard Professional Rates (Not Budget $, Not Luxury $$$)
   // ADDRESS (Must match Google Business Profile EXACTLY)
@@ -400,6 +393,7 @@ const jsonLd = [
     {
       // JEFFERSON (The Hybrid Operator)
       "@type": "Person",
+      "@id": "https://jeffersonsanchez.com/#person",
       "name": "Jefferson G. Sanchez",
       "jobTitle": "Digital Strategist & Fight Team",
       "url": "https://jeffersonsanchez.com",
@@ -490,21 +484,23 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://theunionmuaythaiboxing.com/#website",
     "name": "The Union Muay Thai Official Site",
     "url": "https://theunionmuaythaiboxing.com",
+    "publisher": { "@id": "https://theunionmuaythaiboxing.com/#gym" },
     // Links this site to the main topic (The Gym)
     "about": {
-      "@id": "https://theunionmuaythaiboxing.com",
+      "@id": "https://theunionmuaythaiboxing.com/#gym",
     },
-    "primaryImageOfPage": { "@id": "https://theunionmuaythaiboxing.com/images/the-union-exterior-parking-entrance-tiger-mural.jpg" },
     // YOUR DIGITAL CREDIT
     "creator": {
       "@type": "Person",
+      "@id": "https://jeffersonsanchez.com/#person",
       "name": "Jefferson G. Sanchez",
       "url": "https://jeffersonsanchez.com",
       "jobTitle": "Creative Technologist",
       "sameAs": [
-        "https://www.linkedin.com/in/jeffersonsanchex",
+        "https://www.linkedin.com/in/jeffersonsanchez",
         "https://github.com/jefferson-g-sanchez",
         "https://www.crunchbase.com/person/jefferson-sanchez-4ef2",
         "https://scholar.google.com/citations?user=VuwniGQAAAAJ",
@@ -512,6 +508,20 @@ const jsonLd = [
       ]
     }
   },
+    // THE WEB PAGE (The home page)
+    {
+      "@type": "WebPage",
+      "@id": "https://theunionmuaythaiboxing.com/#webpage",
+      "url": "https://theunionmuaythaiboxing.com",
+      "name": "The Union Old-School Muay Thai & Boxing | Playa del Carmen",
+      "isPartOf": { "@id": "https://theunionmuaythaiboxing.com/#website" },
+      "about": { "@id": "https://theunionmuaythaiboxing.com/#gym" },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://theunionmuaythaiboxing.com/images/the-union-exterior-parking-entrance-tiger-mural.jpg"
+      },
+      "description": "Authentic Fairtex Lineage Muay Thai and Professional Boxing in Playa del Carmen."
+    },
 // --- THE FAQ ENTITY ---
 {
   "@context": "https://schema.org",
@@ -590,15 +600,7 @@ export default function RootLayout({
     // className="scroll-smooth": Enables the nice gliding effect when clicking 
     // Anchor Links in the Navbar (e.g., clicking "Location" slides down instead of snapping).
     <html lang="en" className="scroll-smooth">
-      <body
-        // CLASSNAME EXPLAINED:
-        // 1. Font Variables: Injects our 3 fonts (${teko}, ${inter}, ${banditos}) as CSS variables.
-        // 2. font-sans: Sets Inter as the default font for body text.
-        // 3. bg-neutral-950: Sets the global "Dark Mode" background color.
-        // 4. text-neutral-50: Sets the global "Off-White" text color.
-        // 5. antialiased: Makes fonts look sharper on Mac/iOS screens.
-        className={`${teko.variable} ${inter.variable} ${banditos.variable} font-sans bg-neutral-950 text-neutral-50 antialiased`}
-      >
+      <head>
         {/* 
         -----------------------------------------------------------------------------
         JSON-LD INJECTION
@@ -610,7 +612,19 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+      </head>
         {/* 
+        // CLASSNAME EXPLAINED:
+        // 1. Font Variables: Injects our 3 fonts (${teko}, ${inter}, ${banditos}) as CSS variables.
+        // 2. font-sans: Sets Inter as the default font for body text.
+        // 3. bg-neutral-950: Sets the global "Dark Mode" background color.
+        // 4. text-neutral-50: Sets the global "Off-White" text color.
+        // 5. antialiased: Makes fonts look sharper on Mac/iOS screens.
+         */}
+        <body
+          className={`${teko.variable} ${inter.variable} ${banditos.variable} font-sans bg-neutral-950 text-neutral-50 antialiased`}
+        >
+         {/* 
         -----------------------------------------------------------------------------
         ANALYTICS & TRACKING SCRIPTS
         -----------------------------------------------------------------------------
@@ -679,7 +693,6 @@ export default function RootLayout({
           `}
         </Script>
         */} 
-
         {/* TikTok Pixel (For Fight Videos / Younger Demographic) */}
         {/*
         <Script id="tiktok-pixel" strategy="afterInteractive">
@@ -719,7 +732,7 @@ export default function RootLayout({
         The {children} prop is where the content from 'app/page.tsx' is inserted.
         Everything above this line (Navbar, Scripts, SEO) wraps around your page.
         */}
-        {children}
+        <main>{children}</main>
       </body>
     </html>
   );
