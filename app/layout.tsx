@@ -89,7 +89,7 @@ export const metadata: Metadata = {
     description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels.",
     url: 'https://www.jfsnchz.com', // Update to website https://theunionmuaythaiboxing.com for prod
     siteName: 'The Union Muay Thai & Boxing Gym',
-    // The image people see in the link preview. MUST be 1200x630px for best results.
+    // The image people see in the link preview. MUST be 1200x630px for best results. 50-60 char title, 110-160 description, CTA/Headline.
     images: [
       {
         url: '/images/the-union-muay-thai-boxing-gym-og-image.jpg', // 1200x630px
@@ -190,16 +190,44 @@ const jsonLd = [
     "latitude": 20.637535,
     "longitude": -87.0657154,
   },
-  // SERVICE AREA (Crucial for capturing traffic from nearby cities)
-  "areaServed": [
-    { "@type": "City", "name": "Playa del Carmen" },
-    { "@type": "City", "name": "Tulum" },
-    { "@type": "City", "name": "Cancun" },
-    { "@type": "City", "name": "Cozumel" },
-    { "@type": "City", "name": "Puerto Morelos" },
-    { "@type": "City", "name": "Puerto Aventuras" },
-    { "@type": "AdministrativeArea", "name": "Quintana Roo" }
+  // BUSINESS OPERATIONs DETAILS
+  "openingHoursSpecification": [
+  {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "09:00",
+    "closes": "21:00"
+  },
+  {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": "Saturday",
+    "opens": "09:00",
+    "closes": "12:00"
+  }
   ],
+"currenciesAccepted": "MXN, USD",
+"paymentAccepted": "Cash, Credit Card, PayPal",
+"publicAccess": "True",
+"smokingAllowed": "True",
+// SERVICE AREA (Crucial for capturing traffic from nearby cities)
+"areaServed": [
+  { "@type": "City", "name": "Playa del Carmen" },
+  { "@type": "City", "name": "Tulum" },
+  { "@type": "City", "name": "Cancun" },
+  { "@type": "City", "name": "Cozumel" },
+  { "@type": "City", "name": "Puerto Morelos" },
+  { "@type": "City", "name": "Puerto Aventuras" },
+  { "@type": "AdministrativeArea", "name": "Quintana Roo" }
+],
+// This list applies to the BRAND itself
+"knowsAbout": [
+  "Muay Thai",
+  "Boxing",
+  "Kickboxing",
+  "Physical Fitness",
+  "Combat Sports",
+  "Strength and Conditioning"
+ ],
   // EXTERNAL PROOF LINKS (SameAs / SubjectOf)
   // Brand channels and profiles (Identity)
   "sameAs": [
@@ -335,73 +363,130 @@ const jsonLd = [
     "@type": "Person",
     "name": "Miguel \"Big Mike\" Valdez",
     "jobTitle": "Head Coach",
-    // Mike's skills are pure combat sports & instruction
-    "knowsAbout": ["Muay Thai", "Boxing", "Kickboxing", "Physical Fitness", "Combat Sports", "Fight Strategy", "Strength Conditioning"]
+        // Mike's skills are pure combat sports & instruction
+    "description": "Founder of The Union. Helped launch the Fairtex Gym brand in Chandler, Arizona and San Francisco  alongside Philip Wong. Fought Golden Era legends including Samart Payakaroon in Thailand. Trained for over 14 years under multiple-time Lumpinee Champion Bunkerd Faphimai at Fairtex.",    
+    "knowsAbout": ["Muay Thai", "Boxing", "Kickboxing", "Golden Era Muay Thai", "Fairtex Style Training", "Physical Fitness", "Combat Sports", "Fight Strategy", "Strength Conditioning"],
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Fairtex Muay Thai",
+      "url": "https://www.fairtex.com"
+    }
   },
-  // JEFFERSON (The Hybrid Operator)
-  "member": {
-    "@type": "Person",
-    "name": "Jefferson G. Sanchez",
-    "jobTitle": "Digital Strategist & Fight Team",
-    "url": "https://jeffersonsanchez.com",
-    // Your skills mix Business Strategy AND Fighting
-    "knowsAbout": ["Business Strategy", "Web Development", "Digital Operations", "Muay Thai", "Combat Sports"],
-    "sameAs": [
-      "https://www.linkedin.com/in/jeffersonsanchez/",
-      "https://github.com/jefferson-g-sanchez",
-      "https://www.crunchbase.com/person/jefferson-sanchez-4ef2",
-      "https://jeffersonsanchez.com/",
-      "https://scholar.google.com/citations?user=VuwniGQAAAAJ",
-      "https://orcid.org/0009-0004-9437-0498",
-      "https://mit.academia.edu/jeffersonsanchez",
-      "https://ess.umich.edu/about/alumni/",
-      "https://stackoverflow.com/users/32021322/jefferson-g-sanchez",
-      "https://www.indiehackers.com/jeffersonsanchez",
-      "https://medium.com/@jeffersongustavosanchez",        
-      "https://www.instagram.com/jfsnchz/",
-      "https://x.com/mrjfsnchz",
-      "https://www.youtube.com/@jefferson.sanchez"
-    ]
-  },
-  // THE GYM (The Business Entity)
-  // This list applies to the BRAND itself
-  "knowsAbout": [
-    "Muay Thai",
-    "Boxing",
-    "Kickboxing",
-    "Physical Fitness",
-    "Combat Sports",
-    "Strength and Conditioning"
+  "member": [
+    {
+      "@type": "OrganizationRole",
+      "member": {
+        "@type": "Person",
+        "name": "Bunkerd Faphimai",
+        "sameAs": [
+          "https://www.instagram.com/bunkerdfaphimai/",
+          "https://en.wikipedia.org/wiki/Fairtex_Gym",
+          " https://risecombatsf.com/about"
+        ]
+      },
+      "roleName": "Mentor & Trainer (14+ Years)"
+    },
+    {
+      "@type": "OrganizationRole",
+      "member": {
+        "@type": "Person",
+        "name": "Philip Wong",
+        "description": "Founder of Fairtex Muay Thai. A visionary who led the global expansion of authentic Thai Boxing.",
+        "sameAs": "https://www.fairtex.com/" 
+      },
+      "roleName": "Historical Brand Mentor & Affiliate",
+      "description": "Collaborated with Miguel 'Big Mike' Valdez to establish the Fairtex USA brand in Arizona) and San Francisco."
+    },
+    {
+      // JEFFERSON (The Hybrid Operator)
+      "@type": "Person",
+      "name": "Jefferson G. Sanchez",
+      "jobTitle": "Digital Strategist & Fight Team",
+      "url": "https://jeffersonsanchez.com",
+      // Your skills mix Business Strategy AND Fighting
+      "knowsAbout": ["Business Strategy", "Web Development", "Digital Operations", "Muay Thai", "Combat Sports"],
+      "sameAs": [
+        "https://www.linkedin.com/in/jeffersonsanchez/",
+        "https://github.com/jefferson-g-sanchez",
+        "https://www.crunchbase.com/person/jefferson-sanchez-4ef2",
+        "https://jeffersonsanchez.com/",
+        "https://scholar.google.com/citations?user=VuwniGQAAAAJ",
+        "https://orcid.org/0009-0004-9437-0498",
+        "https://mit.academia.edu/jeffersonsanchez",
+        "https://ess.umich.edu/about/alumni/",
+        "https://stackoverflow.com/users/32021322/jefferson-g-sanchez",
+        "https://www.indiehackers.com/jeffersonsanchez",
+        "https://medium.com/@jeffersongustavosanchez",        
+        "https://www.instagram.com/jfsnchz/",
+        "https://x.com/mrjfsnchz",
+        "https://www.youtube.com/@jefferson.sanchez"
+      ]
+    }
   ],
   // IMAGES (Enhanced with SEO Captions)
   // We use ImageObject here to give Google context about WHAT is in the photo.
   "image": [
-    {
-      "@type": "ImageObject",
-      "url": "https://theunionmuaythaiboxing.com/the-union-muay-thai-boxing-gym-hero.jpg",
-      "caption": "Main Training Floor and Ring at The Union Muay Thai Playa del Carmen",
-      "contentLocation": { "@type": "Place", "name": "Playa del Carmen, Mexico" }
+  // 1. PRIMARY: THE MURAL (Hyper-Local Entity)
+  {
+    "@type": "ImageObject",
+    "@id": "https://theunionmuaythaiboxing.com/images/the-union-exterior-parking-entrance-tiger-mural.jpg",
+    "url": "https://theunionmuaythaiboxing.com/images/the-union-exterior-parking-entrance-tiger-mural.jpg",
+    "caption": "The Union Gym Entrance & Tiger Mural on 10th Avenue",
+    "description": "The iconic street entrance of The Union Muay Thai & Boxing Gym in Playa del Carmen, featuring the tiger mural and Coach Mike's vintage VW Beetle.",
+    "contentLocation": {
+      "@type": "Place",
+      "name": "Zazil-ha, Playa del Carmen"
     },
-    {
-      "@type": "ImageObject",
-      "url": "https://theunionmuaythaiboxing.com/the-union-muay-thai-boxing-gym-logo.jpg",
-      "caption": "The Union Muay Thai & Boxing Gym Official Logo"
-    },
-    {
-      "@type": "ImageObject",
-      "url": "https://theunionmuaythaiboxing.com/the-union-exterior-parking-entrance-tiger-mural.jpg",
-      "caption": "Street view entrance of The Union Gym on 10th Avenue with Tiger Mural",
-      "contentLocation": { "@type": "Place", "name": "Playa del Carmen, Mexico" }
-    },
-    {
-      "@type": "ImageObject",
-      "url": "https://theunionmuaythaiboxing.com/the-union-smoker-bunkerd-fairtex-faphimai-coach-big-mike.jpg",
-      "caption": "Head Coach Big Mike Valdez training fighters",
-      "contentLocation": { "@type": "Place", "name": "Playa del Carmen, Mexico" }
+    "representativeOfPage": "True"
+  },
+  // 2. THE HERO (National/Niche Authority)
+  {
+    "@type": "ImageObject",
+    "@id": "https://theunionmuaythaiboxing.com/images/the-union-muay-thai-boxing-gym-hero.jpg",
+    "url": "https://theunionmuaythaiboxing.com/images/the-union-muay-thai-boxing-gym-hero.jpg",
+    "caption": "Old-School Cage and Training Floor",
+    "description": "Authentic Golden Era Muay Thai training environment and professional boxing cage at The Union, the premier fight gym in Quintana Roo.",
+    "contentLocation": {
+      "@type": "Place",
+      "name": "Quintana Roo, Mexico"
     }
+  },
+  // 3. THE LEGENDS (Regional Authority & Lineage)
+  {
+    "@type": "ImageObject",
+    "url": "https://theunionmuaythaiboxing.com/images/the-union-smoker-bunkerd-fairtex-faphimai-coach-big-mike.jpg",
+    "caption": "Legendary Champion Bunkerd Fairtex with Coach Big Mike",
+    "description": "Coach Big Mike with his mentor, Lumpinee Champion Bunkerd Faphimai at The Union Muay Thai & Boxing Gym during a Smoker fight event,continuing the Fairtex Muay Thai lineage.",
+    "contentLocation": {
+      "@type": "Place",
+      "name": "Riviera Maya, Mexico"
+    }
+  },
+  // 4. THE FACILITY (Municipal Authority)
+  {
+    "@type": "ImageObject",
+    "url": "https://theunionmuaythaiboxing.com/images/the-union-muay-thai-boxing-gym-mats.jpg",
+    "caption": "Professional striking and MMA mats",
+    "description": "Clean, high-density training mats for professional Muay Thai, Boxing, and BJJ instruction in Solidaridad.",
+    "contentLocation": {
+      "@type": "Place",
+      "name": "Solidaridad, Playa del Carmen"
+    }
+  },
+  // 5. THE RING (Atmosphere & Grit)
+  {
+    "@type": "ImageObject",
+    "url": "https://theunionmuaythaiboxing.com/images/the-union-gym-boxing-stool-fighting-ring-corner.jpg",
+    "caption": "Old-School Boxing Ring Corner",
+    "description": "The fighter's corner at The Union Gym, representing over a decade of combat sports tradition and grit in the Mexican Caribbean.",
+    "contentLocation": {
+      "@type": "Place",
+      "name": "Mexican Caribbean"
+    }
+  }
   ]
   },
-  // ENTITY 2: THE WEBSITE (Your Creative Credit)
+  // ENTITY THE WEBSITE (Your Creative Credit)
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -409,8 +494,9 @@ const jsonLd = [
     "url": "https://theunionmuaythaiboxing.com",
     // Links this site to the main topic (The Gym)
     "about": {
-      "@id": "https://theunionmuaythaiboxing.com"
+      "@id": "https://theunionmuaythaiboxing.com",
     },
+    "primaryImageOfPage": { "@id": "https://theunionmuaythaiboxing.com/images/the-union-exterior-parking-entrance-tiger-mural.jpg" },
     // YOUR DIGITAL CREDIT
     "creator": {
       "@type": "Person",
@@ -425,7 +511,69 @@ const jsonLd = [
         "https://orcid.org/0009-0004-9437-0498"
       ]
     }
+  },
+// --- THE FAQ ENTITY ---
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does The Union allow drop-ins for tourists in Playa del Carmen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! The Union welcomes travelers and tourists visiting Playa del Carmen, Tulum, and the Riviera Maya. We offer day passes and weekly rates for those looking for authentic old-school training while on vacation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is the Head Coach at The Union Muay Thai?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The gym is led by Head Coach Miguel 'Big Mike' Valdez, fought alongside Goldern Era Muay Thai legends, helped build the Fairtex brand in the USA alongside Philip Wong, and trained under the legendary Bunkerd Faphimai."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is The Union Gym beginner-friendly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. While we are home to professional 'Loco Fighters,' we provide expert instruction for beginners and kids, focusing on proper 'Golden Era' technique and conditioning in a family-style environment."
+      }
+    }
+  ]
+},
+
+// --- THE SERVICES ENTITY ---
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Muay Thai & Boxing Training",
+  "provider": { "@id": "https://theunionmuaythaiboxing.com/#gym" },
+  "areaServed": { "@type": "City", "name": "Playa del Carmen" },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Combat Sports Programs",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Traditional Muay Thai",
+          "description": "Authentic Thai Boxing instruction following the Fairtex and Golden Era lineage."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Old-School Boxing",
+          "description": "Professional western boxing fundamentals, sparring, and fight strategy."
+        }
+      }
+    ]
   }
+}
 ];
 // -----------------------------------------------------------------------------
 //  ROOT LAYOUT COMPONENT
