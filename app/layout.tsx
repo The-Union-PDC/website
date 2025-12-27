@@ -381,28 +381,23 @@ const jsonLd = {
   },
   "member": [
     {
-      "@type": "OrganizationRole",
-      "member": {
-        "@type": "Person",
-        "name": "Bunkerd Faphimai",
-        "sameAs": [
-          "https://www.instagram.com/bunkerdfaphimai/",
-          "https://en.wikipedia.org/wiki/Fairtex_Gym",
-          " https://risecombatsf.com/about"
-        ]
-      },
-      "roleName": "Mentor & Trainer (14+ Years)"
+      // 1. BUNKERD (Fixed: Unwrap from OrganizationRole)
+      "@type": "Person",
+      "name": "Bunkerd Faphimai",
+      "jobTitle": "Mentor & Trainer (14+ Years)",
+      "sameAs": [
+        "https://www.instagram.com/bunkerdfaphimai/",
+        "https://en.wikipedia.org/wiki/Fairtex_Gym",
+        "https://risecombatsf.com/about"
+      ]
     },
     {
-      "@type": "OrganizationRole",
-      "member": {
-        "@type": "Person",
-        "name": "Philip Wong",
-        "description": "Founder of Fairtex Muay Thai. A visionary who led the global expansion of authentic Thai Boxing.",
-        "sameAs": "https://www.fairtex.com/" 
-      },
-      "roleName": "Historical Brand Mentor & Affiliate",
-      "description": "Collaborated with Miguel 'Big Mike' Valdez to establish the Fairtex USA brand in Arizona) and San Francisco."
+      // 2. PHILIP WONG (Fixed: Unwrap from OrganizationRole)
+      "@type": "Person",
+      "name": "Philip Wong",
+      "jobTitle": "Historical Brand Mentor & Affiliate",
+      "description": "Founder of Fairtex Muay Thai. Collaborated with Miguel 'Big Mike' Valdez to establish the Fairtex USA brand in Arizona and San Francisco.",
+      "sameAs": "https://www.fairtex.com/" 
     },
     {
       // JEFFERSON (The Hybrid Operator)
