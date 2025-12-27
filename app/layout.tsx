@@ -76,7 +76,7 @@ export const metadata: Metadata = {
   // Title: Appears in the browser tab and the big blue link on Google. (Max 60 chars)
   title: "The Union Old-School Muay Thai & Boxing | Playa del Carmen",
   // Description: The gray text under the link on Google. (Max 160 chars)
-  description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. All levels welcome. Near 5th Ave. Join the Loco Fighters!",
+  description: "Train old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike at the Union gym. All levels welcome. Near 5th Ave. Join the Loco Fighters!",
   // Canonical URL
 
   // KEYWORDS:
