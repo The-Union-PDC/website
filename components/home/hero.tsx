@@ -12,8 +12,7 @@ const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
   return (
     <section id="hero" className="relative h-screen flex items-center justify-center overflow-hidden bg-neutral-950">
       {/* Background Container */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/80 z-10"></div>
+      <div className="absolute inset-0 z-0 bg-neutral-950">
         <Image 
           src="/images/the-union-muay-thai-boxing-gym-hero.jpg" 
           alt="Old-school Muay Thai and Boxing training floor at The Union Gym in Playa del Carmen, featuring authentic Golden Era training environment with professional boxing cage" 
@@ -22,7 +21,11 @@ const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
           className="object-cover object-center"
           priority
           fetchPriority="high"
+          style={{
+            objectPosition: 'center',
+          }}
         />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/80 z-10"></div>
       </div>
       
       <div className="relative z-20 text-center px-4 max-w-6xl mx-auto">
