@@ -25,6 +25,7 @@ const teko = Teko({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-teko",
+  display: "swap",
 });
 // GOOGLE FONT: INTER (Body Text)
 // Inter is a "Variable Font", so it automatically includes all weights 
@@ -32,6 +33,7 @@ const teko = Teko({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
 });
 // LOCAL FONT: IFC LOS BANDITOS (Brand/Accent)
 // This loads the raw .ttf file from your /app/fonts/ folder.
@@ -633,7 +635,7 @@ export default function RootLayout({
         -----------------------------------------------------------------------------
         ANALYTICS & TRACKING SCRIPTS
         -----------------------------------------------------------------------------
-        STRATEGY: strategy="afterInteractive"
+        STRATEGY: strategy="lazyOnload"
         This tells Next.js: "Load the page visual content FIRST, then load these scripts."
         This ensures your "Largest Contentful Paint" (LCP) score stays high (Green).
         
@@ -644,9 +646,9 @@ export default function RootLayout({
 {/* Google Analytics 4 (Traffic & User Behavior) */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-6FWQ9W37D6"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -656,7 +658,7 @@ export default function RootLayout({
           `}
         </Script>
         {/* Microsoft Clarity (Heatmaps & Session Recording) */}
-        <Script id="clarity-script" strategy="afterInteractive">
+        <Script id="clarity-script" strategy="lazyOnload">
           {`
             (function(c,l,a,r,i,t,y){
                 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -667,7 +669,7 @@ export default function RootLayout({
         </Script>
         {/* Meta Pixel (Facebook/Instagram Ads Tracking) */}
         {/*
-        <Script id="meta-pixel" strategy="afterInteractive">
+        <Script id="meta-pixel" strategy="lazyOnload">
           {`
             // !function(f,b,e,v,n,t,s)
             // {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -685,7 +687,7 @@ export default function RootLayout({
 
         {/* Pinterest Tag (Traffic from Pinterest) */}
         {/*
-        <Script id="pinterest-tag" strategy="afterInteractive">
+        <Script id="pinterest-tag" strategy="lazyOnload">
           {`
             // !function(e){if(!window.pintrk){window.pintrk = function () {
             // window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var
@@ -700,7 +702,7 @@ export default function RootLayout({
         */} 
         {/* TikTok Pixel (For Fight Videos / Younger Demographic) */}
         {/*
-        <Script id="tiktok-pixel" strategy="afterInteractive">
+        <Script id="tiktok-pixel" strategy="lazyOnload">
           {`
             // !function (w, d, t) {
             //   w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
@@ -713,7 +715,7 @@ export default function RootLayout({
 
         {/* LinkedIn Insight Tag (For Corporate/Business Targeting) */}
         {/*
-        <Script id="linkedin-tag" strategy="afterInteractive">
+        <Script id="linkedin-tag" strategy="lazyOnload">
           {`
             // _linkedin_partner_id = "YOUR_LINKEDIN_PARTNER_ID";
             // window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
