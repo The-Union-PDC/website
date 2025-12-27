@@ -21,13 +21,20 @@ export default function robots(): MetadataRoute.Robots {
   // Next.js takes this JavaScript object and automatically converts it into 
   // the simple text file (robots.txt) that search engine bots actually read.
   return {
-    rules: {
-      // User Agent '*' = Applies to ALL robots (Google, Bing, OpenAI, etc.)
-      userAgent: '*',
-      // Allow '/' = They are allowed to crawl the entire website.
-      // (If you had a private admin section, you would use 'disallow: /admin')
-      allow: '/',
-    },
+    rules: [
+      {
+        // General Rule: All robots (Google, Bing, etc.)
+        userAgent: '*',
+        allow: '/',
+      },
+      {
+        // Specific Rule: Internet Archive (Wayback Machine)
+        // Explicitly telling them "Yes, please crawl everything" helps ensure
+        // they capture images and assets deeper in the directory.
+        userAgent: 'ia_archiver',
+        allow: '/',
+      }
+    ],
     // Direct link to the Sitemap.
     // This creates a handshake: The robot reads this file first, 
     // and this file hands them the map to the rest of the site.
