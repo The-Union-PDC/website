@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   // BASE URL:
   // Next.js needs this to turn relative paths (like '/image.jpg') into 
   // absolute URLs (like 'https://site.com/image.jpg') for SEO tags.
-  metadataBase: new URL('https://theunionmuaythaiboxing.com'),
+  metadataBase: new URL('https://www.theunionmuaythaiboxing.com'),
   alternates: {
     canonical: '/',
   },
@@ -92,12 +92,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Union: Old-School Muay Thai & Boxing | Playa del Carmen",
     description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels.",
-    url: 'https://theunionmuaythaiboxing.com',
+    url: 'https://www.theunionmuaythaiboxing.com',
     siteName: 'The Union Muay Thai & Boxing Gym',
     // The image people see in the link preview. MUST be 1200x630px for best results. 50-60 char title, 110-160 description, CTA/Headline.
     images: [
       {
-        url: '/images/the-union-muay-thai-boxing-gym-og-image.jpg', // 1200x630px
+        url: 'https://www.theunionmuaythaiboxing.com/images/the-union-muay-thai-boxing-gym-og-image.jpg', // 1200x630px
         width: 1200,
         height: 630,
         alt: 'The Union Muay Thai Gym Ring and Logo', // Update alt text
@@ -113,7 +113,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "The Union: Old-School Muay Thai & Boxing | Playa del Carmen",
     description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels.",
-    images: ['/images/the-union-muay-thai-boxing-gym-og-image.jpg'],
+    images: ['https://www.theunionmuaythaiboxing.com/images/the-union-muay-thai-boxing-gym-og-image.jpg'],
   },
   // ICONS:
   // Controls the tiny logos in the browser.
@@ -163,8 +163,8 @@ const jsonLd = {
   // CORE IDENTITY
   // The Goal: This is what you want to rank for now.
   "name": "The Union Muay Thai & Boxing Gym",
-  "@id": "https://theunionmuaythaiboxing.com/#gym",
-  "url": "https://theunionmuaythaiboxing.com",
+  "@id": "https://www.theunionmuaythaiboxing.com/#gym",
+  "url": "https://www.theunionmuaythaiboxing.com",
   "description": "Old-School Muay Thai & Boxing Gym in Playa del Carmen. Located on 10th Avenue (between 42nd and 44th Street), just 1 block West of the famous 5th Avenue strip. Home of the Loco Fighters.",
   // The Bridge: These link your old identities to the new one.
   "alternateName": [
@@ -437,8 +437,8 @@ const jsonLd = {
   // 1. PRIMARY: THE MURAL (Hyper-Local Entity)
   {
     "@type": "ImageObject",
-    "@id": "https://theunionmuaythaiboxing.com/images/the-union-exterior-parking-entrance-tiger-mural.jpg",
-    "url": "https://theunionmuaythaiboxing.com/images/the-union-exterior-parking-entrance-tiger-mural.jpg",
+    "@id": "https://www.theunionmuaythaiboxing.com/images/the-union-exterior-parking-entrance-tiger-mural.jpg",
+    "url": "https://www.theunionmuaythaiboxing.com/images/the-union-exterior-parking-entrance-tiger-mural.jpg",
     "caption": "The Union Gym Entrance & Tiger Mural on 10th Avenue",
     "description": "The iconic street entrance of The Union Muay Thai & Boxing Gym in Playa del Carmen, featuring the tiger mural and Coach Mike's vintage VW Beetle.",
     "contentLocation": {
@@ -450,8 +450,8 @@ const jsonLd = {
   // 2. THE HERO (National/Niche Authority)
   {
     "@type": "ImageObject",
-    "@id": "https://theunionmuaythaiboxing.com/images/the-union-muay-thai-boxing-gym-hero.jpg",
-    "url": "https://theunionmuaythaiboxing.com/images/the-union-muay-thai-boxing-gym-hero.jpg",
+    "@id": "https://www.theunionmuaythaiboxing.com/images/the-union-muay-thai-boxing-gym-hero.jpg",
+    "url": "https://www.theunionmuaythaiboxing.com/images/the-union-muay-thai-boxing-gym-hero.jpg",
     "caption": "Old-School Cage and Training Floor",
     "description": "Authentic Golden Era Muay Thai training environment and professional boxing cage at The Union, the premier fight gym in Quintana Roo.",
     "contentLocation": {
@@ -462,7 +462,7 @@ const jsonLd = {
   // 3. THE LEGENDS (Regional Authority & Lineage)
   {
     "@type": "ImageObject",
-    "url": "https://theunionmuaythaiboxing.com/images/the-union-smoker-bunkerd-fairtex-faphimai-coach-big-mike.jpg",
+    "url": "https://www.theunionmuaythaiboxing.com/images/the-union-smoker-bunkerd-fairtex-faphimai-coach-big-mike.jpg",
     "caption": "Legendary Champion Bunkerd Fairtex with Coach Big Mike",
     "description": "Coach Big Mike with his mentor, Lumpinee Champion Bunkerd Faphimai at The Union Muay Thai & Boxing Gym during a Smoker fight event,continuing the Fairtex Muay Thai lineage.",
     "contentLocation": {
@@ -473,7 +473,7 @@ const jsonLd = {
   // 4. THE FACILITY (Municipal Authority)
   {
     "@type": "ImageObject",
-    "url": "https://theunionmuaythaiboxing.com/images/the-union-muay-thai-boxing-gym-mats.jpg",
+    "url": "https://www.theunionmuaythaiboxing.com/images/the-union-muay-thai-boxing-gym-mats.jpg",
     "caption": "Professional striking and MMA mats",
     "description": "Clean, high-density training mats for professional Muay Thai, Boxing, and BJJ instruction in Solidaridad.",
     "contentLocation": {
@@ -484,7 +484,7 @@ const jsonLd = {
   // 5. THE RING (Atmosphere & Grit)
   {
     "@type": "ImageObject",
-    "url": "https://theunionmuaythaiboxing.com/images/the-union-gym-boxing-stool-fighting-ring-corner.jpg",
+    "url": "https://www.theunionmuaythaiboxing.com/images/the-union-gym-boxing-stool-fighting-ring-corner.jpg",
     "caption": "Old-School Boxing Ring Corner",
     "description": "The fighter's corner at The Union Gym, representing over a decade of combat sports tradition and grit in the Mexican Caribbean.",
     "contentLocation": {
@@ -498,11 +498,11 @@ const jsonLd = {
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://theunionmuaythaiboxing.com/#website",
+    "@id": "https://www.theunionmuaythaiboxing.com/#website",
     "name": "The Union Muay Thai Official Site",
-    "url": "https://theunionmuaythaiboxing.com",
-    "publisher": { "@id": "https://theunionmuaythaiboxing.com/#gym" },
-    "about": {"@id": "https://theunionmuaythaiboxing.com/#gym",},
+    "url": "https://www.theunionmuaythaiboxing.com",
+    "publisher": { "@id": "https://www.theunionmuaythaiboxing.com/#gym" },
+    "about": {"@id": "https://www.theunionmuaythaiboxing.com/#gym",},
         // YOUR DIGITAL CREDIT
     "creator": { "@id": "https://jeffersonsanchez.com/#person" },
     // Links this site to the main topic (The Gym)
@@ -510,14 +510,14 @@ const jsonLd = {
     // THE WEB PAGE (The home page)
     {
       "@type": "WebPage",
-      "@id": "https://theunionmuaythaiboxing.com/#webpage",
-      "url": "https://theunionmuaythaiboxing.com",
+      "@id": "https://www.theunionmuaythaiboxing.com/#webpage",
+      "url": "https://www.theunionmuaythaiboxing.com",
       "name": "The Union Old-School Muay Thai & Boxing | Playa del Carmen",
-      "isPartOf": { "@id": "https://theunionmuaythaiboxing.com/#website" },
-      "about": { "@id": "https://theunionmuaythaiboxing.com/#gym" },
+      "isPartOf": { "@id": "https://www.theunionmuaythaiboxing.com/#website" },
+      "about": { "@id": "https://www.theunionmuaythaiboxing.com/#gym" },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://theunionmuaythaiboxing.com/images/the-union-exterior-parking-entrance-tiger-mural.jpg"
+        "url": "/images/the-union-exterior-parking-entrance-tiger-mural.jpg"
       },
       "description": "Authentic Fairtex Lineage Muay Thai and Professional Boxing in Playa del Carmen."
     },
@@ -559,7 +559,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
   "serviceType": "Muay Thai & Boxing Training",
-  "provider": { "@id": "https://theunionmuaythaiboxing.com/#gym" },
+  "provider": { "@id": "https://www.theunionmuaythaiboxing.com/#gym" },
   "areaServed": { "@type": "City", "name": "Playa del Carmen" },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",

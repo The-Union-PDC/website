@@ -12,8 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // ---------------------------------------------------------------------------
   // SITEMAP CONFIGURATION
   // ---------------------------------------------------------------------------
-  // Change to 'https://theunionmuaythaiboxing.com' when going live
-  const baseUrl = 'https://theunionmuaythaiboxing.com' 
+  const baseUrl = 'https://www.theunionmuaythaiboxing.com' 
   // Image Path: Points to the public/images folder
   const imgPath = `${baseUrl}/images`
   // RETURN: The Output.

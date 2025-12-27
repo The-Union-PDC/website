@@ -16,7 +16,7 @@ export default function robots(): MetadataRoute.Robots {
   // ---------------------------------------------------------------------------
   // ROBOTS CONFIGURATION
   // ---------------------------------------------------------------------------
-  const baseUrl = 'https://theunionmuaythaiboxing.com'
+  const baseUrl = 'https://www.theunionmuaythaiboxing.com'
  // RETURN: The Output.
   // Next.js takes this JavaScript object and automatically converts it into 
   // the simple text file (robots.txt) that search engine bots actually read.
