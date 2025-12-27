@@ -26,6 +26,7 @@ const config: Config = {
       // COLORS: Naming your specific brand shades
       colors: {
         "muay-red": "#DC2626", // usage: bg-muay-red
+        accent: "#DC2626", // Alias for muay-red (matches component usage: text-accent, bg-accent)
         neutral: {
           950: "#0a0a0a", // usage: bg-neutral-950
         }

@@ -1,6 +1,7 @@
 /* -------------------------------------------------------------------------- */
 /* TAILWIND DIRECTIVES (The Engine)                                           */
 /* -------------------------------------------------------------------------- */
+/* These directives pull in the millions of utility classes (like flex, p-4). */
 /* "base": Resets browser defaults (removes ugly margins, makes fonts consistent) */
 @tailwind base;
 /* "components": Loads plugin styles (if any) */
@@ -8,33 +9,64 @@
 /* "utilities": Loads the massive list of classes like 'flex', 'pt-4', 'text-center' */
 @tailwind utilities;
 /* -------------------------------------------------------------------------- */
-/* GLOBAL VARIABLES (The Control Panel)                                       */
+/* GLOBAL DESIGN SYSTEM VARIABLES (The Control Panel)                                       */
 /* -------------------------------------------------------------------------- */
 :root {
   /* We define colors as RGB numbers so we can easily add opacity later if needed. */
   /* 255, 255, 255 = Pure White Text */
   --foreground-rgb: 255, 255, 255;
-  /* 10, 10, 10 = Soft Black (Better for eyes than 0,0,0) */
+  /* 10, 10, 10 = "Obsidian". Pure black (#000) causes text smearing on OLEDs. */
+  /* This "Soft Black" feels like industrial concrete. */
+  /* We set Start and End to the same value to ensure a perfectly solid base, no gradient.*/
   --background-start-rgb: 10, 10, 10;
   --background-end-rgb: 10, 10, 10;
+    /* Brand Accent Color (Muay Thai Red) */
+  --muay-red: 220, 38, 38; 
 }
 /* -------------------------------------------------------------------------- */
-/* DOCUMENT DEFAULTS (The Canvas)                                             */
+/* HTML BEHAVIOR (The Canvas)                                             */
 /* -------------------------------------------------------------------------- */
 html {
-  /* CRITICAL: Makes anchor links (e.g. #contact) slide down smoothly */
+  /* Enables the gliding effect when clicking "Reviews" or "Location" in Nav. */
   scroll-behavior: smooth;
+/* IMPORTANT: Because the Navbar is "fixed" (floats at the top), it covers content. */
+/* This 5rem (80px) padding ensures headers don't hide under the nav when jumping. */
+  scroll-padding-top: 5rem;
 }
 body {
-  /* Apply the variables defined in :root */
+  /* Links our variables to the actual background and text colors. */
   color: rgb(var(--foreground-rgb));
   background: rgb(var(--background-start-rgb)); 
-  /* PRO TIP: Font Smoothing */
-  /* Makes white text on black backgrounds look crisp on iPhones/Macs */
-  /* Without this, text can look "fuzzy" or overly bold */
+  /* TECHNICAL SEO/UX: Font Smoothing. */
+  /* White text on black backgrounds often looks "blurry" or "thick." */
+  /* These commands force browsers to render text with razor-sharp precision. */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+/* -------------------------------------------------------------------------- */
+/* BRAND PERSONALIZATION                                                   */
+/* -------------------------------------------------------------------------- */
+/* This controls the color when a user highlights/drags over text. */
+/* Using the "Muay Thai Red" here makes the site feel custom and gritty. */
+::selection {
+  background-color: rgb(var(--muay-red));
+  color: white;
+}
+/* -------------------------------------------------------------------------- */
+/* ACCESSIBILITY - Reduced Motion                                            */
+/* -------------------------------------------------------------------------- */
+/* Respects user's motion preferences for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* -------------------------------------------------------------------------- */
 /* UTILITIES (Custom Helper Classes)                                          */
 /* -------------------------------------------------------------------------- */
@@ -46,4 +78,19 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
+}
+/* INDUSTRIAL SCROLLBAR (For the main page) */
+/* Replaces the generic grey scrollbar with a slim, dark industrial version. */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--background-start-rgb));
+}
+::-webkit-scrollbar-thumb {
+  background: #262626; /* neutral-800: Subtle and gritty */
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--muay-red)); /* Glows red when the user interacts */
 }

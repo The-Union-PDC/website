@@ -1,5 +1,11 @@
+/**
+ * SITEMAP.XML
+ * Generates the sitemap.xml file for search engines.
+ * Route: /sitemap.xml
+ * 
+ * Purpose: Provides search engines with a list of all pages and images on the site.
+ */
 // app/sitemap.ts
-// IMPORT: Pulls in the "Rulebook" for Sitemaps from Next.js.
 import { MetadataRoute } from 'next'
 // EXPORT: Defines the function that Next.js looks for to build 'sitemap.xml'.
 export default function sitemap(): MetadataRoute.Sitemap {

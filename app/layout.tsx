@@ -125,13 +125,13 @@ export const metadata: Metadata = {
     // The iPhone/iPad Home Screen Icon
     apple: '/apple-touch-icon.png',
   },
-// --------------------------------------------------------------------
-// OWNERSHIP VERIFICATION TAGS (DNS METHOD RECOMMENDED)
-// --------------------------------------------------------------------
-// We have commented this out. It is cleaner to verify via DNS (Namecheap).
-// If you must use Meta Tags, uncomment the lines below and paste your IDs.
-// Next.js automatically turns these into <meta name="..." content="..." /> tags.
-// Replace the text inside the quotes ("...") with your actual codes.
+  // --------------------------------------------------------------------
+  // OWNERSHIP VERIFICATION TAGS (DNS METHOD RECOMMENDED)
+  // --------------------------------------------------------------------
+  // We have commented this out. It is cleaner to verify via DNS (Namecheap).
+  // If you must use Meta Tags, uncomment the lines below and paste your IDs.
+  // Next.js automatically turns these into <meta name="..." content="..." /> tags.
+  // Replace the text inside the quotes ("...") with your actual codes.
   /*
   verification: {
     // Google Search Console (HTML Tag method)
@@ -583,14 +583,23 @@ const jsonLd = {
       }
     ]
   }
-}
+  }
 ]
 };
 // -----------------------------------------------------------------------------
-//  ROOT LAYOUT COMPONENT
+// ROOT LAYOUT COMPONENT
 // -----------------------------------------------------------------------------
-// This is the "Shell" of your application. It wraps every single page.
-// It is responsible for global settings like Fonts, Scroll Behavior, and Analytics.
+/**
+ * ROOT LAYOUT
+ * This is the main wrapper for all pages in the application.
+ * 
+ * Responsibilities:
+ * - Loads fonts (Teko, Inter, Banditos)
+ * - Sets up global styles and metadata
+ * - Includes JSON-LD structured data for SEO
+ * - Configures analytics scripts (commented out, ready to enable)
+ * - Wraps all page content
+ */
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -614,18 +623,18 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
+      {/* 
+        CLASSNAME EXPLAINED:
+        1. Font Variables: Injects our 3 fonts (${teko}, ${inter}, ${banditos}) as CSS variables.
+        2. font-sans: Sets Inter as the default font for body text.
+        3. bg-neutral-950: Sets the global "Dark Mode" background color.
+        4. text-neutral-50: Sets the global "Off-White" text color.
+        5. antialiased: Makes fonts look sharper on Mac/iOS screens.
+      */}
+      <body
+        className={`${teko.variable} ${inter.variable} ${banditos.variable} font-sans bg-neutral-950 text-neutral-50 antialiased`}
+      >
         {/* 
-        // CLASSNAME EXPLAINED:
-        // 1. Font Variables: Injects our 3 fonts (${teko}, ${inter}, ${banditos}) as CSS variables.
-        // 2. font-sans: Sets Inter as the default font for body text.
-        // 3. bg-neutral-950: Sets the global "Dark Mode" background color.
-        // 4. text-neutral-50: Sets the global "Off-White" text color.
-        // 5. antialiased: Makes fonts look sharper on Mac/iOS screens.
-         */}
-        <body
-          className={`${teko.variable} ${inter.variable} ${banditos.variable} font-sans bg-neutral-950 text-neutral-50 antialiased`}
-        >
-         {/* 
         -----------------------------------------------------------------------------
         ANALYTICS & TRACKING SCRIPTS
         -----------------------------------------------------------------------------
@@ -633,8 +642,8 @@ export default function RootLayout({
         This tells Next.js: "Load the page visual content FIRST, then load these scripts."
         This ensures your "Largest Contentful Paint" (LCP) score stays high (Green).
         
-        NOTE: All scripts below are currently COMMENTED OUT ({/* ... * /}).
-        To enable a script, remove the surrounding curly braces and asterisks.
+        NOTE: All scripts below are currently COMMENTED OUT.
+        To enable a script, remove the surrounding comment markers.
         */}
         
         {/* Google Analytics 4 (Traffic & User Behavior) */}
@@ -647,7 +656,7 @@ export default function RootLayout({
             // gtag('config', 'G-XXXXXXXXXX'); // <-- Replace with GA4 ID
           `}
         </Script>
-         */}
+        */}
 
         {/* Microsoft Clarity (Heatmaps & Session Recording) */}
         {/* 

@@ -1,5 +1,11 @@
+/**
+ * ROBOTS.TXT
+ * Generates the robots.txt file for search engines.
+ * Route: /robots.txt
+ * 
+ * Purpose: Tells search engines which pages they can crawl and where the sitemap is.
+ */
 // app/robots.ts
-// Pulls in the "Rulebook" for Robots from Next.js.
 // This ensures we use the correct field names (like 'rules' and 'sitemap')
 // so the file is generated correctly for Google/Bing.
 import { MetadataRoute } from 'next'
