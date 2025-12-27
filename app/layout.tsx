@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   // BASE URL:
   // Next.js needs this to turn relative paths (like '/image.jpg') into 
   // absolute URLs (like 'https://site.com/image.jpg') for SEO tags.
-  metadataBase: new URL('https://jfsnchz.com'), // TODO: Change to https://theunionmuaythaiboxing.com for prod
+  metadataBase: new URL('https://theunionmuaythaiboxing.com'),
   alternates: {
     canonical: '/',
   },
@@ -92,7 +92,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Union: Old-School Muay Thai & Boxing | Playa del Carmen",
     description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels.",
-    url: 'https://jfsnchz.com', // Update to website https://theunionmuaythaiboxing.com for prod
+    url: 'https://theunionmuaythaiboxing.com',
     siteName: 'The Union Muay Thai & Boxing Gym',
     // The image people see in the link preview. MUST be 1200x630px for best results. 50-60 char title, 110-160 description, CTA/Headline.
     images: [
