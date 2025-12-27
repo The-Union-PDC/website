@@ -174,10 +174,10 @@ export const translations: Record<Language, any> = {
         classes: {
           title: "Horario de Clases",
           items: [
-            "Boxeo: L-M-V - 5 PM",
-            "Muay Thai: L-M-M-J-V - 6 PM / 8 PM",
-            "S&C: M-J - 7 PM",
-            "Muay Thai Niños: M-J - 5 PM"
+            "Boxeo: LMV - 5 PM",
+            "Muay Thai: L-V - 6 PM / 8 PM",
+            "S&C: MJ - 7 PM",
+            "Muay Thai Niños: MJ - 5 PM"
           ]
         },
         technique: {
