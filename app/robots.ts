@@ -16,7 +16,6 @@ export default function robots(): MetadataRoute.Robots {
   // ---------------------------------------------------------------------------
   // ROBOTS CONFIGURATION
   // ---------------------------------------------------------------------------
-  // Change to 'https://theunionmuaythaiboxing.com' when going live
   const baseUrl = 'https://theunionmuaythaiboxing.com'
  // RETURN: The Output.
   // Next.js takes this JavaScript object and automatically converts it into 
