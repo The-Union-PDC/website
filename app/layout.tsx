@@ -731,7 +731,12 @@ export default function RootLayout({
           `}
         </Script>
         */} 
-        
+        {/* Ahrefs Web Analytics */}
+        <Script
+          src="https://analytics.ahrefs.com/analytics.js"
+          data-key="KScE2QKwJsmVo0XPICAYqw"
+          strategy="lazyOnload"
+        />
         {/* 
         -----------------------------------------------------------------------------
         PAGE CONTENT
