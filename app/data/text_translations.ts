@@ -86,8 +86,8 @@ export const translations: Record<Language, any> = {
           items: [
             "Wednesday: Boxing Sparring",
             "Friday: Muay Thai Sparring",
-            "Headgear/Shin Guards required. Rental Available.",
-            "Mouthguards recommended. Purchase at gym."
+            "Headgear/Shin Guards required.",
+            "Mouthguards recommended."
           ]
         }
       }
@@ -195,8 +195,8 @@ export const translations: Record<Language, any> = {
           items: [
             "Miércoles: Sparring de Boxeo",
             "Viernes: Sparring de Muay Thai",
-            "Casco/Espinilleras requeridas. Alquiler disponible.",
-            "Protector bucal recomendado. Compra en gimnasio."
+            "Casco/Espinilleras requeridas.",
+            "Protector bucal recomendado."
           ]
         }
       }
