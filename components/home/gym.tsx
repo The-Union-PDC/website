@@ -84,20 +84,6 @@ const FightersGallery: React.FC<FightersGalleryProps> = ({ t }) => {
         </div>
       </div>
       </div>
-
-      <style>{`
-        @keyframes marquee-slow { 
-          0% { transform: translateX(0); } 
-          100% { transform: translateX(-50%); } 
-        }
-        .animate-marquee-slow { 
-          animation: marquee-slow 80s linear infinite; 
-          display: flex;
-        }
-        .animate-marquee-slow:hover { 
-          animation-play-state: paused; 
-        }
-      `}</style>
     </section>
   );
 };
