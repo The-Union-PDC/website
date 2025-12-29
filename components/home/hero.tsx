@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { MessageCircle, MapPin } from 'lucide-react';
 
@@ -29,11 +28,8 @@ const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
       </div>
       
       <div className="relative z-20 text-center px-4 max-w-6xl mx-auto">
-        <motion.h1 
-          initial={{ y: 20, opacity: 0 }} 
-          animate={{ y: 0, opacity: 1 }} 
-          transition={{ delay: 0.1 }} 
-          className="font-banditos text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[0.9] mb-6 uppercase drop-shadow-2xl max-w-5xl mx-auto"
+        <h1 
+          className="font-banditos text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[0.9] mb-6 uppercase drop-shadow-2xl max-w-5xl mx-auto animate-fade-in-up-delay-1"
         >
           {(() => {
             const title = t.hero.title;
@@ -105,22 +101,16 @@ const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
               return <span key={i} className="text-white">{part}</span>;
             });
           })()}
-        </motion.h1>
+        </h1>
         
-        <motion.p 
-          initial={{ y: 20, opacity: 0 }} 
-          animate={{ y: 0, opacity: 1 }} 
-          transition={{ delay: 0.15 }} 
-          className="font-teko text-2xl md:text-4xl text-white uppercase tracking-wider mb-12 drop-shadow-lg font-bold"
+        <p 
+          className="font-teko text-2xl md:text-4xl text-white uppercase tracking-wider mb-12 drop-shadow-lg font-bold animate-fade-in-up-delay-2"
         >
           {t.hero.subtitle}
-        </motion.p>
+        </p>
         
-        <motion.div 
-          initial={{ y: 20, opacity: 0 }} 
-          animate={{ y: 0, opacity: 1 }} 
-          transition={{ delay: 0.2 }} 
-          className="flex flex-col sm:flex-row gap-5 justify-center"
+        <div 
+          className="flex flex-col sm:flex-row gap-5 justify-center animate-fade-in-up-delay-3"
         >
           <a 
             href="https://wa.me/529841474454" 
@@ -138,7 +128,7 @@ const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
             <MapPin className="w-7 h-7" />
             {t.hero.dropInCta}
           </button>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

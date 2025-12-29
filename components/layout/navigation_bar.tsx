@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Globe, MessageCircle, Menu, X } from 'lucide-react';
 import Image from 'next/image';
 import { Language } from '@/app/data/types';
@@ -13,10 +12,25 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [shouldRenderMenu, setShouldRenderMenu] = useState(false);
 
   const handleNavClick = (id: string) => {
-    setIsMenuOpen(false);
+    if (isMenuOpen) {
+      setIsMenuOpen(false);
+      setTimeout(() => setShouldRenderMenu(false), 300); // Wait for exit animation
+    }
     scrollToSection(id);
+  };
+
+  const handleMenuToggle = () => {
+    if (isMenuOpen) {
+      setIsMenuOpen(false);
+      setTimeout(() => setShouldRenderMenu(false), 300); // Wait for exit animation
+    } else {
+      setShouldRenderMenu(true);
+      // Small delay to ensure DOM is ready for animation
+      setTimeout(() => setIsMenuOpen(true), 10);
+    }
   };
 
   return (
@@ -80,7 +94,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
             </a>
             <button 
               className="lg:hidden text-neutral-400 hover:text-white min-h-[44px] min-w-[44px] flex items-center justify-center" 
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              onClick={handleMenuToggle}
               aria-label="Toggle navigation menu"
             >
               {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
@@ -90,25 +104,22 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
       </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0, height: 0 }} 
-            animate={{ opacity: 1, height: 'auto' }} 
-            exit={{ opacity: 0, height: 0 }} 
-            className="lg:hidden bg-neutral-900 border-b border-neutral-800 overflow-hidden"
-          >
-            <div className="px-4 py-8 space-y-6 flex flex-col items-center">
-              <button onClick={() => handleNavClick('hero')} className="text-3xl font-teko uppercase">{t.nav.home}</button>
-              <button onClick={() => handleNavClick('about')} className="text-3xl font-teko uppercase">{t.nav.about}</button>
-              <button onClick={() => handleNavClick('gallery')} className="text-3xl font-teko uppercase">{t.nav.gym}</button>
-              <button onClick={() => handleNavClick('schedule')} className="text-3xl font-teko uppercase">{t.nav.schedule}</button>
-              <button onClick={() => handleNavClick('location')} className="text-3xl font-teko uppercase">{t.nav.location}</button>
-              <button onClick={() => handleNavClick('footer')} className="text-3xl font-teko uppercase">{t.nav.contact}</button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {shouldRenderMenu && (
+        <div 
+          className={`lg:hidden bg-neutral-900 border-b border-neutral-800 overflow-hidden ${
+            isMenuOpen ? 'mobile-menu-enter' : 'mobile-menu-exit'
+          }`}
+        >
+          <div className="px-4 py-8 space-y-6 flex flex-col items-center">
+            <button onClick={() => handleNavClick('hero')} className="text-3xl font-teko uppercase">{t.nav.home}</button>
+            <button onClick={() => handleNavClick('about')} className="text-3xl font-teko uppercase">{t.nav.about}</button>
+            <button onClick={() => handleNavClick('gallery')} className="text-3xl font-teko uppercase">{t.nav.gym}</button>
+            <button onClick={() => handleNavClick('schedule')} className="text-3xl font-teko uppercase">{t.nav.schedule}</button>
+            <button onClick={() => handleNavClick('location')} className="text-3xl font-teko uppercase">{t.nav.location}</button>
+            <button onClick={() => handleNavClick('footer')} className="text-3xl font-teko uppercase">{t.nav.contact}</button>
+          </div>
+        </div>
+      )}
     </nav>
   );
 };

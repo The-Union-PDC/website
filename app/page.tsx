@@ -12,17 +12,41 @@
 "use client";
 
 import React, { useState } from 'react';
+import dynamic from 'next/dynamic';
 import Navbar from '@/components/layout/navigation_bar';
 import Hero from '@/components/home/hero';
-import SocialProof from '@/components/home/reviews';
-import About from '@/components/home/about';
-import FightersGallery from '@/components/home/gym';
-import Schedule from '@/components/home/schedule';
-import Location from '@/components/home/location';
-import Footer from '@/components/layout/footer';
-import Legal from '@/components/layout/legal_bar';
 import { Language, Review } from '@/app/data/types';
 import { translations } from '@/app/data/text_translations';
+
+// Lazy load below-the-fold components for better performance
+// These components will be code-split and loaded on-demand
+const SocialProof = dynamic(() => import('@/components/home/reviews'), {
+  loading: () => <div className="min-h-screen bg-neutral-900" />, // Placeholder while loading
+});
+
+const About = dynamic(() => import('@/components/home/about'), {
+  loading: () => <div className="min-h-screen bg-neutral-950" />,
+});
+
+const FightersGallery = dynamic(() => import('@/components/home/gym'), {
+  loading: () => <div className="min-h-screen bg-neutral-900" />,
+});
+
+const Schedule = dynamic(() => import('@/components/home/schedule'), {
+  loading: () => <div className="min-h-screen bg-neutral-950" />,
+});
+
+const Location = dynamic(() => import('@/components/home/location'), {
+  loading: () => <div className="min-h-screen bg-neutral-900" />,
+});
+
+const Footer = dynamic(() => import('@/components/layout/footer'), {
+  loading: () => <div className="h-64 bg-neutral-950" />,
+});
+
+const Legal = dynamic(() => import('@/components/layout/legal_bar'), {
+  loading: () => <div className="h-16 bg-neutral-950" />,
+});
 
 const reviews: Review[] = [
   { id: 1, name: "Diego R.", text: "Best gym in Playa. Old school vibes.", rating: 5, platform: 'Google' },
