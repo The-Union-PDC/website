@@ -19,7 +19,7 @@ const Schedule: React.FC<ScheduleProps> = ({ t }) => {
           <span className="text-lg md:text-xl font-bold uppercase tracking-tight text-neutral-300 group-hover/item:text-white transition-colors leading-tight">
             {title.trim()}
           </span>
-          <span className="text-xs md:text-sm font-medium text-accent/80 uppercase tracking-widest mt-0.5 italic">
+          <span className="text-xs md:text-sm font-bold text-accent/80 uppercase tracking-widest mt-0.5 italic">
             ({description.trim()}
           </span>
         </div>

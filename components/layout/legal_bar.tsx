@@ -5,11 +5,50 @@ interface LegalProps {
 }
 
 const Legal: React.FC<LegalProps> = ({ t }) => {
+  // Parse legal text to bold key parts for accessibility
+  const parseLegalText = (text: string) => {
+    // Split by periods to handle each sentence
+    const parts = text.split('.');
+    const result: React.ReactNode[] = [];
+    
+    parts.forEach((part, index) => {
+      const trimmed = part.trim();
+      if (!trimmed) return;
+      
+      // Bold key phrases for accessibility
+      const lowerPart = trimmed.toLowerCase();
+      
+      // Check for year + gym name (starts with 2025)
+      if (trimmed.match(/^2025/i)) {
+        result.push(<strong key={`part-${index}`}>{trimmed}</strong>);
+      }
+      // Check for "All rights reserved" or Spanish equivalent
+      else if (lowerPart.includes('all rights reserved') || lowerPart.includes('todos los derechos reservados')) {
+        result.push(<strong key={`part-${index}`}>{trimmed}</strong>);
+      }
+      // Check for "Built by and for" or Spanish equivalent
+      else if (lowerPart.includes('built by and for') || lowerPart.includes('hecho por y para')) {
+        result.push(<strong key={`part-${index}`}>{trimmed}</strong>);
+      }
+      // Regular text
+      else {
+        result.push(<span key={`part-${index}`}>{trimmed}</span>);
+      }
+      
+      // Add period separator (except for last part)
+      if (index < parts.length - 1) {
+        result.push('. ');
+      }
+    });
+    
+    return result;
+  };
+
   return (
     <div className="bg-neutral-950 border-t border-neutral-900 py-12 text-center">
       <div className="max-w-7xl mx-auto px-4">
         <p className="text-neutral-600 text-[10px] md:text-xs uppercase font-bold tracking-[0.3em] max-w-2xl mx-auto">
-          {t.footer.legal}
+          {parseLegalText(t.footer.legal)}
         </p>
       </div>
     </div>
