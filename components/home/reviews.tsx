@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { Star } from 'lucide-react';
 import { Review } from '@/app/data/types';
@@ -9,6 +9,13 @@ interface SocialProofProps {
 }
 
 const SocialProof: React.FC<SocialProofProps> = ({ t, reviews }) => {
+  // Track failed image loads per review
+  const [failedImages, setFailedImages] = useState<Set<string>>(new Set());
+  
+  const handleImageError = (reviewId: number, idx: number) => {
+    const key = `${reviewId}-${idx}`;
+    setFailedImages(prev => new Set(prev).add(key));
+  };
   return (
     <section id="reviews" className="bg-neutral-900 border-t border-neutral-800 overflow-hidden">
       <div className="flex flex-col lg:flex-row w-full min-h-[600px] max-h-[1600px]">
@@ -81,8 +88,32 @@ const SocialProof: React.FC<SocialProofProps> = ({ t, reviews }) => {
               <div key={`${review.id}-${idx}`} className="mx-4 w-72 md:w-80 bg-neutral-950/80 backdrop-blur-sm p-8 border-t-4 border-accent shadow-2xl shrink-0 text-left whitespace-normal flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 rounded-full bg-neutral-800 flex items-center justify-center font-bold text-neutral-300 font-teko text-2xl uppercase border border-neutral-700">
-                      {review.name.charAt(0)}
+                    <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-neutral-700 flex-shrink-0 bg-neutral-800 flex items-center justify-center">
+                      {review.imageUrl && !failedImages.has(`${review.id}-${idx}`) ? (
+                        // Try to load the profile image
+                        <img
+                          src={review.imageUrl}
+                          alt={`${review.name} profile`}
+                          className="w-full h-full object-cover"
+                          onError={() => handleImageError(review.id, idx)}
+                          onLoad={(e) => {
+                            // Verify image actually loaded
+                            const img = e.currentTarget;
+                            if (img.naturalWidth === 0 || img.naturalHeight === 0) {
+                              handleImageError(review.id, idx);
+                            }
+                          }}
+                        />
+                      ) : (
+                        // Fallback: Show Union logo if image failed or no image URL
+                        <Image
+                          src="/images/the-union-muay-thai-boxing-gym-logo.jpg"
+                          alt="The Union Logo"
+                          width={48}
+                          height={48}
+                          className="w-full h-full object-contain p-1"
+                        />
+                      )}
                     </div>
                     <div>
                       <h3 className="font-teko text-xl font-bold uppercase text-white">{review.name}</h3>
@@ -93,8 +124,19 @@ const SocialProof: React.FC<SocialProofProps> = ({ t, reviews }) => {
                   </div>
                   <p className="text-neutral-300 italic mb-6 leading-relaxed text-lg">&quot;{review.text}&quot;</p>
                 </div>
-                <div className="text-sm uppercase tracking-[0.2em] text-neutral-500 font-bold font-teko mt-auto">
-                  {review.platform.toUpperCase()}
+                <div className="text-sm uppercase tracking-[0.2em] font-bold font-teko mt-auto">
+                  {review.reviewUrl ? (
+                    <a
+                      href={review.reviewUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-neutral-500 hover:text-accent transition-colors"
+                    >
+                      {review.platform.toUpperCase()}
+                    </a>
+                  ) : (
+                    <span className="text-neutral-500">{review.platform.toUpperCase()}</span>
+                  )}
                 </div>
               </div>
             ))}

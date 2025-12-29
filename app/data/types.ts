@@ -6,6 +6,8 @@ export interface Review {
   text: string;
   rating: number;
   platform: 'Google' | 'Facebook' | 'TripAdvisor' | 'Yelp';
+  imageUrl?: string; // Optional profile image URL
+  reviewUrl?: string; // Optional direct link to the review
 }
 
 export interface NavLink {

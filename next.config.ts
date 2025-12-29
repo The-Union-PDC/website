@@ -10,6 +10,19 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     // Enable image optimization
     minimumCacheTTL: 60,
+    // Allow external image domains for review profile images
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'lh3.googleusercontent.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'dynamic-media-cdn.tripadvisor.com',
+        pathname: '/**',
+      },
+    ],
   },
   // Enable compression
   compress: true,

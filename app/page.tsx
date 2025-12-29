@@ -48,12 +48,63 @@ const Legal = dynamic(() => import('@/components/layout/legal_bar'), {
   loading: () => <div className="h-16 bg-neutral-950" />,
 });
 
+// Helper function to get platform review URLs
+const getPlatformReviewUrl = (platform: 'Google' | 'Facebook' | 'TripAdvisor' | 'Yelp'): string => {
+  const urls = {
+    'Google': 'https://share.google/j3kfylytwcjeZiCxV',
+    'Facebook': 'https://www.facebook.com/TheUnionMuayThaiPlayadelCarmen/reviews',
+    'TripAdvisor': 'https://www.tripadvisor.com/Attraction_Review-g150812-d10394285-Reviews-The_Union-Playa_del_Carmen_Yucatan_Peninsula.html',
+    'Yelp': 'https://www.yelp.com/biz/the-union-pdc-playa-del-carmen',
+  };
+  return urls[platform];
+};
+
 const reviews: Review[] = [
-  { id: 1, name: "Diego R.", text: "Best gym in Playa. Old school vibes.", rating: 5, platform: 'Google' },
-  { id: 2, name: "Sarah M.", text: "Big Mike is a legend. Real training.", rating: 5, platform: 'Facebook' },
-  { id: 3, name: "Chris P.", text: "Authentic Muay Thai. No fluff.", rating: 5, platform: 'TripAdvisor' },
-  { id: 4, name: "Mikael L.", text: "Great community, hard work.", rating: 5, platform: 'Yelp' },
-  { id: 5, name: "John D.", text: "The real deal in Mexico.", rating: 5, platform: 'Google' },
+  { 
+    id: 1, 
+    name: "Niam Patel", 
+    text: "Great gym. Big Mike fought out of Fairtex gym for 14 years under Philip Wong ...", 
+    rating: 5, 
+    platform: 'Google',
+    imageUrl: 'https://lh3.googleusercontent.com/a-/ALV-UjVuYETBoSx84Iyc8oTAOYjuL7MNrq-FEs5Kl5U2fr8IbZVNyumI=w96-h96-p-rp-mo-ba2-br100', // Niam Patel profile image
+    reviewUrl: 'https://maps.app.goo.gl/PZ8wXvVZ5RFcxPX36', // Niam Patel's specific Google review
+  },
+  { 
+    id: 2, 
+    name: "AYE-1 DV", 
+    text: "The Union is the Muay Thai HOT SPOT in Playa Del Carmen!!! Big Mike is a SUPER LEGIT Trainer!", 
+    rating: 5, 
+    platform: 'Google',
+    imageUrl: 'https://lh3.googleusercontent.com/a-/ALV-UjWhBQK8c0gsn2u_65BqKrAShil7fr8SFTBtJdoKybDuSQUV9L4=w36-h36-p-rp-mo-ba5-br100', // AYE-1 DV profile image
+    reviewUrl: 'https://maps.app.goo.gl/2tDqYxtWsH7c1tGS7', // AYE-1 DV's specific Google review
+  },
+  { 
+    id: 3, 
+    name: "Brenda V.", 
+    text: "The Union! El Mejor Gym! Vine a mexico buscando mejorar ... Mike es un excelente coach!🖤", 
+    rating: 5, 
+    platform: 'TripAdvisor',
+    imageUrl: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/df/2b/default-avatar-2020-39.jpg?w=200&h=-1&s=1',
+    reviewUrl: 'https://www.tripadvisor.com/Attraction_Review-g150812-d10394285-Reviews-The_Union-Playa_del_Carmen_Yucatan_Peninsula.html',
+  },
+  { 
+    id: 4, 
+    name: "Brandon L.", 
+    text: "I am very grateful to be training at this academy and I am very grateful to Mike because he is an excellent coach! 🖤", 
+    rating: 5, 
+    platform: 'TripAdvisor',
+    imageUrl: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/eb/a3/default-avatar-2020-38.jpg?w=200&h=-1&s=1',
+    reviewUrl: 'https://www.tripadvisor.com/Attraction_Review-g150812-d10394285-Reviews-The_Union-Playa_del_Carmen_Yucatan_Peninsula.html',
+  },
+  { 
+    id: 5, 
+    name: "Antonine M.", 
+    text: "Muy buen lugar para aprender el Muay Thai en Playa del Carmen 👌🏼", 
+    rating: 5, 
+    platform: 'Google',
+    imageUrl: 'https://lh3.googleusercontent.com/a-/ALV-UjXxDF8XHTVkAe59hb07lLplsMmgatmVk_TR-gNiRer0mfvt6eJX=w36-h36-p-rp-mo-ba2-br100',
+    reviewUrl: 'https://share.google/PN97GirSRnpevvj9H',
+  },
 ];
 
 const areasServed = [
