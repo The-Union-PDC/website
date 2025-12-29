@@ -259,8 +259,8 @@ const jsonLd = {
     "https://www.yoys.mx/phone-52-9841474454-gimnasio-Playa-del-Carmen-MX308187.html",
     // --- Inactive / Future (Uncomment when active & handles updated) ---
     // "https://www.threads.net/@theunionmuaythaiboxing", 
-    // "https://x.com/theunionpdc", 
-    // "https://www.linkedin.com/in/theunionmuaythaiboxing"
+    "https://x.com/theuniongym", 
+    "https://www.linkedin.com/company/the-union-muay-thai-boxing-gym",
   ],
   "subjectOf": [
     // Editorial and news (social validation)

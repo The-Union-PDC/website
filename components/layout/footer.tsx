@@ -19,8 +19,8 @@ const Footer: React.FC<FooterProps> = ({ t, scrollToSection, areasServed }) => {
     { name: 'TikTok', url: 'https://www.tiktok.com/@the.union.pdc', icon: <TikTokIcon className="w-5 h-5" /> },
     { name: 'Pinterest', url: 'https://www.pinterest.com/theunionplayadelcarmen', icon: <PinterestIcon className="w-5 h-5" /> },
     { name: 'Threads', url: 'https://www.threads.net/@theunionmuaythaiboxing', icon: <ThreadsIcon className="w-5 h-5" /> },
-    { name: 'X', url: 'https://x.com/theunionpdc', icon: <XIcon className="w-5 h-5" /> },
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/theunionmuaythaiboxing', icon: <Linkedin className="w-5 h-5" /> },
+    { name: 'X', url: 'https://x.com/theuniongym', icon: <XIcon className="w-5 h-5" /> },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/the-union-muay-thai-boxing-gym', icon: <Linkedin className="w-5 h-5" /> },
   ];
 
   return (
