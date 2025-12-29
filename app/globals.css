@@ -1,13 +1,48 @@
 /* -------------------------------------------------------------------------- */
 /* TAILWIND DIRECTIVES (The Engine)                                           */
 /* -------------------------------------------------------------------------- */
-/* These directives pull in the millions of utility classes (like flex, p-4). */
-/* "base": Resets browser defaults (removes ugly margins, makes fonts consistent) */
-@tailwind base;
-/* "components": Loads plugin styles (if any) */
-@tailwind components;
-/* "utilities": Loads the massive list of classes like 'flex', 'pt-4', 'text-center' */
-@tailwind utilities;
+/* Tailwind v4: Import Tailwind CSS */
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/* THEME CONFIGURATION (Design System)                                        */
+/* -------------------------------------------------------------------------- */
+@theme {
+  /* FONTS: Mapping CSS variables to Tailwind font families */
+  /* In Tailwind v4, font families are defined using --font-family-{name} */
+  --font-family-sans: var(--font-inter), sans-serif;
+  --font-family-teko: var(--font-teko), sans-serif;
+  --font-family-banditos: var(--font-banditos), sans-serif;
+
+  /* COLORS: Brand colors */
+  --color-muay-red: #DC2626;
+  --color-accent: #DC2626;
+  --color-neutral-950: #0a0a0a;
+
+  /* ANIMATIONS: Custom marquee animation */
+  --animate-marquee: marquee 25s linear infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-100%); }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* FONT UTILITY CLASSES (Tailwind v4 compatibility)                           */
+/* -------------------------------------------------------------------------- */
+/* Explicitly define font utilities to ensure they work correctly */
+@layer utilities {
+  .font-teko {
+    font-family: var(--font-teko), sans-serif;
+  }
+  .font-banditos {
+    font-family: var(--font-banditos), sans-serif;
+  }
+  .font-sans {
+    font-family: var(--font-inter), sans-serif;
+  }
+}
 /* -------------------------------------------------------------------------- */
 /* GLOBAL DESIGN SYSTEM VARIABLES (The Control Panel)                                       */
 /* -------------------------------------------------------------------------- */
@@ -93,4 +128,20 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgb(var(--muay-red)); /* Glows red when the user interacts */
+}
+
+/* -------------------------------------------------------------------------- */
+/* MARQUEE ANIMATIONS                                                         */
+/* -------------------------------------------------------------------------- */
+/* Slow marquee animation for gallery (moved from component for better caching) */
+@keyframes marquee-slow { 
+  0% { transform: translateX(0); } 
+  100% { transform: translateX(-50%); } 
+}
+.animate-marquee-slow { 
+  animation: marquee-slow 80s linear infinite; 
+  display: flex;
+}
+.animate-marquee-slow:hover { 
+  animation-play-state: paused; 
 }
