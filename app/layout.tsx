@@ -76,7 +76,7 @@ export const metadata: Metadata = {
   },
   //  CORE SEO:
   // Title: Appears in the browser tab and the big blue link on Google. (Max 60 chars)
-  title: "The Union Old-School Muay Thai & Boxing | Playa del Carmen",
+  title: "The Union Muay Thai & Boxing Gym | Playa del Carmen",
   // Description: The gray text under the link on Google. (Max 160 chars)
   description: "Train old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike at the Union gym. All levels welcome. Near 5th Ave. Join the Loco Fighters!",
   // Canonical URL
@@ -92,7 +92,7 @@ export const metadata: Metadata = {
   // OPEN GRAPH (Social Sharing):
   // This controls how your link looks when shared on Facebook, WhatsApp, LinkedIn, iMessage.
   openGraph: {
-    title: "The Union: Old-School Muay Thai & Boxing | Playa del Carmen",
+    title: "The Union Muay Thai & Boxing Gym | Playa del Carmen",
     description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels.",
     url: 'https://www.theunionmuaythaiboxing.com',
     siteName: 'The Union Muay Thai & Boxing Gym',
@@ -113,7 +113,7 @@ export const metadata: Metadata = {
   // 'summary_large_image' ensures you get the big photo card, not a tiny thumbnail.
   twitter: {
     card: 'summary_large_image',
-    title: "The Union: Old-School Muay Thai & Boxing | Playa del Carmen",
+    title: "The Union Muay Thai & Boxing Gym | Playa del Carmen",
     description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels.",
     images: ['https://www.theunionmuaythaiboxing.com/images/the-union-muay-thai-boxing-gym-og-image.jpg'],
   },
@@ -509,7 +509,7 @@ const jsonLd = {
       "@type": "WebPage",
       "@id": "https://www.theunionmuaythaiboxing.com/#webpage",
       "url": "https://www.theunionmuaythaiboxing.com",
-      "name": "The Union Old-School Muay Thai & Boxing | Playa del Carmen",
+      "name": "The Union Muay Thai & Boxing Gym | Playa del Carmen",
       "isPartOf": { "@id": "https://www.theunionmuaythaiboxing.com/#website" },
       "about": { "@id": "https://www.theunionmuaythaiboxing.com/#gym" },
       "primaryImageOfPage": {

@@ -47,7 +47,7 @@ const Legal: React.FC<LegalProps> = ({ t }) => {
   return (
     <div className="bg-neutral-950 border-t border-neutral-900 py-12 text-center">
       <div className="max-w-7xl mx-auto px-4">
-        <p className="text-neutral-600 text-[10px] md:text-xs uppercase font-bold tracking-[0.3em] max-w-2xl mx-auto">
+        <p className="text-white text-[10px] md:text-xs uppercase font-bold tracking-[0.3em] max-w-2xl mx-auto">
           {parseLegalText(t.footer.legal)}
         </p>
       </div>

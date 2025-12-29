@@ -34,7 +34,7 @@ export const translations: Record<Language, any> = {
     gallery: {
       title: "Check out The Gym",
       subtitle: "Experience the Loco Fighters Culture.",
-      description: "From morning technical sessions to heavy sparring in the evening heat. This is where the work gets done. Come train hard in paradise.",
+      description: "From morning technical sessions to technical sparring in the evening heat. This is where the work gets done. Come train hard in paradise.",
       captions: [
         "The Clinch",
         "Technical Sweeps",
@@ -67,10 +67,10 @@ export const translations: Record<Language, any> = {
         classes: {
           title: "Class Schedule",
           items: [
-            "Boxing: MWF - 5 PM",
-            "Muay Thai: M-F - 6 PM / 8 PM",
-            "S&C: TTh - 7 PM",
-            "Kids Muay Thai: TTh - 5 PM"
+            "Boxing: 5 PM (MWF)",
+            "Muay Thai: 6 PM / 8 PM (M-F)",
+            "S&C: 7 PM (TTh)",
+            "Kids Muay Thai: 5 PM (TTh)"
           ]
         },
         technique: {
@@ -85,7 +85,8 @@ export const translations: Record<Language, any> = {
           title: "Sparring",
           items: [
             "Wednesday: Boxing Sparring",
-            "Friday: Muay Thai Sparring"
+            "Friday: Muay Thai Sparring",
+            "Headgear and shin pads required. Mouthguards highly recommended."
           ]
         }
       }
@@ -141,7 +142,7 @@ export const translations: Record<Language, any> = {
     gallery: {
       title: "Conoce el Gym",
       subtitle: "Vive la Cultura Loco Fighters.",
-      description: "Desde sesiones técnicas matutinas hasta sparring pesado en el calor de la tarde. Aquí es donde se hace el trabajo. Ven a entrenar duro en el paraíso.",
+      description: "Desde sesiones técnicas matutinas hasta sparring técnico en el calor de la tarde. Aquí es donde se hace el trabajo. Ven a entrenar duro en el paraíso.",
       captions: [
         "El Clinch",
         "Barridas Técnicas",
@@ -174,10 +175,10 @@ export const translations: Record<Language, any> = {
         classes: {
           title: "Horario de Clases",
           items: [
-            "Boxeo: LMV - 5 PM",
-            "Muay Thai: L-V - 6 PM / 8 PM",
-            "S&C: MJ - 7 PM",
-            "Muay Thai Niños: MJ - 5 PM"
+            "Boxeo: 5 PM (LMV)",
+            "Muay Thai: 6 PM / 8 PM (L-V)",
+            "S&C: 7 PM (MJ)",
+            "Muay Thai Niños: 5 PM (MJ)"
           ]
         },
         technique: {
@@ -192,7 +193,8 @@ export const translations: Record<Language, any> = {
           title: "Sparring",
           items: [
             "Miércoles: Sparring de Boxeo",
-            "Viernes: Sparring de Muay Thai"
+            "Viernes: Sparring de Muay Thai",
+            "Casco y espinilleras requeridas. Protector bucal altamente recomendado."
           ]
         }
       }
