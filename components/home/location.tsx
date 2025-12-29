@@ -1,10 +1,43 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { MapPin, ExternalLink, Phone } from 'lucide-react';
 
 interface LocationProps { t: any; }
 
 const Location: React.FC<LocationProps> = ({ t }) => {
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Only load map when user scrolls near it (Intersection Observer)
+    if (!mapContainerRef.current) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          // Load map when it's 200px away from viewport (preload for smooth UX)
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight + 200) {
+            setShouldLoadMap(true);
+            observer.disconnect(); // Stop observing once loaded
+          }
+        });
+      },
+      {
+        rootMargin: '200px', // Start loading 200px before it's visible
+        threshold: 0.01,
+      }
+    );
+
+    observer.observe(mapContainerRef.current);
+
+    // Cleanup
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  const mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.7866854148606!2d-87.06568800000001!3d20.637549900000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f4e432a457eb31f%3A0x902c9ed8033637bf!2sTHE%20UNION!5e0!3m2!1sen!2smx!4v1766532322522!5m2!1sen!2smx";
+
   return (
     <section id="location" className="min-h-screen pb-20 flex items-center bg-neutral-900 border-t border-neutral-800">
       <div className="max-w-7xl mx-auto px-4 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
@@ -59,17 +92,35 @@ const Location: React.FC<LocationProps> = ({ t }) => {
 
         {/* Right Column: Google Map and Buttons */}
         <div className="space-y-6 flex flex-col justify-end">
-          <div className="relative aspect-video lg:aspect-square w-full bg-neutral-950 overflow-hidden rounded shadow-2xl border border-neutral-700 group">
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.7866854148606!2d-87.06568800000001!3d20.637549900000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f4e432a457eb31f%3A0x902c9ed8033637bf!2sTHE%20UNION!5e0!3m2!1sen!2smx!4v1766532322522!5m2!1sen!2smx" 
-              width="100%" 
-              height="100%" 
-              style={{ border: 0 }} 
-              allowFullScreen 
-              loading="lazy" 
-              referrerPolicy="no-referrer-when-downgrade" 
-              title="The Union Location"
-            ></iframe>
+          <div 
+            ref={mapContainerRef}
+            className="relative aspect-video lg:aspect-square w-full bg-neutral-950 overflow-hidden rounded shadow-2xl border border-neutral-700 group"
+          >
+            {shouldLoadMap ? (
+              <iframe 
+                src={mapEmbedUrl}
+                width="100%" 
+                height="100%" 
+                style={{ border: 0 }} 
+                allowFullScreen 
+                loading="lazy" 
+                referrerPolicy="no-referrer-when-downgrade" 
+                title="The Union Location"
+              />
+            ) : (
+              // Placeholder until map loads
+              <div className="w-full h-full flex items-center justify-center bg-neutral-900">
+                <div className="text-center space-y-4 p-8">
+                  <MapPin className="w-12 h-12 text-accent mx-auto" />
+                  <p className="text-neutral-400 font-teko text-lg uppercase">
+                    {t.location.title}
+                  </p>
+                  <p className="text-neutral-500 text-sm">
+                    Map loading...
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4">

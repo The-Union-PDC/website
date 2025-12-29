@@ -644,29 +644,73 @@ export default function RootLayout({
         */}
         
 {/* Google Analytics 4 (Traffic & User Behavior) */}
+        {/* Load GTM only after user interaction for better mobile performance */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-6FWQ9W37D6"
-          strategy="lazyOnload"
+          id="google-analytics-loader"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                let gtmLoaded = false;
+                const loadGTM = function() {
+                  if (gtmLoaded) return;
+                  gtmLoaded = true;
+                  
+                  // Load GTM script
+                  const script = document.createElement('script');
+                  script.src = 'https://www.googletagmanager.com/gtag/js?id=G-6FWQ9W37D6';
+                  script.async = true;
+                  document.head.appendChild(script);
+                  
+                  // Initialize GTM
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                  gtag('config', 'G-6FWQ9W37D6');
+                };
+                
+                // Load on first user interaction (click, scroll, touchstart)
+                ['click', 'scroll', 'touchstart', 'keydown'].forEach(function(event) {
+                  document.addEventListener(event, loadGTM, { once: true, passive: true });
+                });
+                
+                // Fallback: Load after 3 seconds if no interaction
+                setTimeout(loadGTM, 3000);
+              })();
+            `,
+          }}
         />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-6FWQ9W37D6');
-          `}
-        </Script>
         {/* Microsoft Clarity (Heatmaps & Session Recording) */}
-        <Script id="clarity-script" strategy="lazyOnload">
-          {`
-            (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "urxoxfyxjs");
-          `}
-        </Script>
+        {/* Load Clarity only after user interaction for better mobile performance */}
+        <Script
+          id="clarity-script"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                let clarityLoaded = false;
+                const loadClarity = function() {
+                  if (clarityLoaded) return;
+                  clarityLoaded = true;
+                  
+                  (function(c,l,a,r,i,t,y){
+                    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+                    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+                  })(window, document, "clarity", "script", "urxoxfyxjs");
+                };
+                
+                // Load on first user interaction
+                ['click', 'scroll', 'touchstart', 'keydown'].forEach(function(event) {
+                  document.addEventListener(event, loadClarity, { once: true, passive: true });
+                });
+                
+                // Fallback: Load after 5 seconds if no interaction
+                setTimeout(loadClarity, 5000);
+              })();
+            `,
+          }}
+        />
         {/* Meta Pixel (Facebook/Instagram Ads Tracking) */}
         {/*
         <Script id="meta-pixel" strategy="lazyOnload">
@@ -732,10 +776,35 @@ export default function RootLayout({
         </Script>
         */} 
         {/* Ahrefs Web Analytics */}
+        {/* Load Ahrefs only after user interaction for better mobile performance */}
         <Script
-          src="https://analytics.ahrefs.com/analytics.js"
-          data-key="KScE2QKwJsmVo0XPICAYqw"
-          strategy="lazyOnload"
+          id="ahrefs-loader"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                let ahrefsLoaded = false;
+                const loadAhrefs = function() {
+                  if (ahrefsLoaded) return;
+                  ahrefsLoaded = true;
+                  
+                  const script = document.createElement('script');
+                  script.src = 'https://analytics.ahrefs.com/analytics.js';
+                  script.setAttribute('data-key', 'KScE2QKwJsmVo0XPICAYqw');
+                  script.async = true;
+                  document.head.appendChild(script);
+                };
+                
+                // Load on first user interaction
+                ['click', 'scroll', 'touchstart', 'keydown'].forEach(function(event) {
+                  document.addEventListener(event, loadAhrefs, { once: true, passive: true });
+                });
+                
+                // Fallback: Load after 7 seconds if no interaction
+                setTimeout(loadAhrefs, 7000);
+              })();
+            `,
+          }}
         />
         {/* 
         -----------------------------------------------------------------------------
