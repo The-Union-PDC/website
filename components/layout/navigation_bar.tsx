@@ -127,7 +127,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
             {/* Email Modal */}
             {showEmailModal && (
               <div 
-                className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4"
+                className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4 min-h-screen"
                 onClick={() => setShowEmailModal(false)}
               >
                 <div 
