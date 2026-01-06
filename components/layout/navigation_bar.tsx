@@ -81,10 +81,10 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
             <button 
               onClick={toggleLang}
               aria-label="Toggle language"
-              className="hidden sm:flex items-center justify-center gap-1.5 font-teko text-base sm:text-lg hover:text-muay-red transition-colors border border-neutral-700 w-12 sm:w-16 h-8 sm:h-10 rounded bg-neutral-900 min-h-[36px] sm:min-h-[44px]"
+              className="flex items-center justify-center gap-0.5 sm:gap-1.5 font-teko text-base sm:text-lg hover:text-muay-red transition-colors border border-neutral-700 w-8 h-8 sm:w-16 sm:h-10 rounded bg-neutral-900 min-h-[32px] sm:min-h-[44px]"
             >
-              <span className="text-lg sm:text-xl leading-none flex items-center">{lang === 'en' ? '🇺🇸' : '🇲🇽'}</span>
-              <span className="leading-none flex items-center text-sm sm:text-base">{lang === 'en' ? 'EN' : 'MX'}</span>
+              <span className="text-base sm:text-xl leading-none flex items-center">{lang === 'en' ? '🇺🇸' : '🇲🇽'}</span>
+              <span className="hidden sm:inline leading-none flex items-center text-sm sm:text-base">{lang === 'en' ? 'EN' : 'MX'}</span>
             </button>
             <a 
               href="mailto:theunionpdc@gmail.com?subject=Join%20The%20Union&body=Hello,%20I%20would%20like%20to%20join%20The%20Union%20Muay%20Thai%20%26%20Boxing%20Gym."
