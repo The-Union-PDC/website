@@ -38,28 +38,28 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
 
   return (
     <nav className="fixed top-0 w-full z-50 bg-neutral-950/90 backdrop-blur-md border-b border-neutral-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+      <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8">
+        <div className="flex justify-between items-center h-16 sm:h-20">
           {/* Top Left Logo Area */}
           <div 
-            className="flex-shrink-0 flex items-center gap-3 cursor-pointer group" 
+            className="flex-shrink-0 flex items-center gap-1.5 sm:gap-3 cursor-pointer group" 
             onClick={() => handleNavClick('hero')}
           >
-            <div className="flex items-center gap-3">
-              <div className="relative h-12 w-12">
+            <div className="flex items-center gap-1.5 sm:gap-3">
+              <div className="relative h-8 w-8 sm:h-12 sm:w-12">
                 <Image 
                   src="/images/the-union-muay-thai-boxing-gym-favicon.jpg" 
                   alt="The Union Muay Thai & Boxing Gym logo" 
                   width={48}
                   height={48}
-                  sizes="48px"
-                  className="h-12 w-auto transition-transform duration-500 group-hover:scale-110 object-contain"
+                  sizes="(max-width: 640px) 32px, 48px"
+                  className="h-8 w-auto sm:h-12 transition-transform duration-500 group-hover:scale-110 object-contain"
                 />
                 <div className="absolute inset-0 bg-muay-red/20 blur-xl scale-110 opacity-0 group-hover:opacity-100 transition-opacity"></div>
               </div>
               
               <div className="flex flex-col">
-                <span className="font-banditos text-4xl font-bold tracking-tighter text-muay-red uppercase transition-colors">
+                <span className="font-banditos text-2xl sm:text-4xl font-bold tracking-tighter text-muay-red uppercase transition-colors">
                   The Union
                 </span>
               </div>
@@ -77,14 +77,14 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-1.5 sm:space-x-4">
             <button 
               onClick={toggleLang}
               aria-label="Toggle language"
-              className="flex items-center justify-center gap-1.5 font-teko text-lg hover:text-muay-red transition-colors border border-neutral-700 w-16 h-10 rounded bg-neutral-900 min-h-[44px]"
+              className="hidden sm:flex items-center justify-center gap-1.5 font-teko text-base sm:text-lg hover:text-muay-red transition-colors border border-neutral-700 w-12 sm:w-16 h-8 sm:h-10 rounded bg-neutral-900 min-h-[36px] sm:min-h-[44px]"
             >
-              <span className="text-xl leading-none flex items-center">{lang === 'en' ? '🇺🇸' : '🇲🇽'}</span>
-              <span className="leading-none flex items-center">{lang === 'en' ? 'EN' : 'MX'}</span>
+              <span className="text-lg sm:text-xl leading-none flex items-center">{lang === 'en' ? '🇺🇸' : '🇲🇽'}</span>
+              <span className="leading-none flex items-center text-sm sm:text-base">{lang === 'en' ? 'EN' : 'MX'}</span>
             </button>
             <a 
               href="mailto:theunionpdc@gmail.com?subject=Join%20The%20Union&body=Hello,%20I%20would%20like%20to%20join%20The%20Union%20Muay%20Thai%20%26%20Boxing%20Gym."
@@ -119,9 +119,9 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
                   }
                 }, 300);
               }}
-              className="bg-muay-red hover:bg-muay-red/90 text-white min-w-[150px] sm:min-w-[180px] h-10 px-5 rounded font-teko text-lg uppercase tracking-wide transition-all flex items-center justify-center gap-2 shadow-lg active:scale-95"
+              className="bg-muay-red hover:bg-muay-red/90 text-white w-10 h-8 sm:min-w-[150px] sm:min-w-[180px] sm:h-10 px-2 sm:px-5 rounded font-teko text-base sm:text-lg uppercase tracking-wide transition-all flex items-center justify-center gap-1 sm:gap-2 shadow-lg active:scale-95"
             >
-              <Mail className="w-5 h-5" />
+              <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
               <span className="hidden sm:inline">{t.nav.cta}</span>
             </a>
             {/* Email Modal */}
@@ -210,11 +210,11 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
               </div>
             )}
             <button 
-              className="lg:hidden text-neutral-400 hover:text-white min-h-[44px] min-w-[44px] flex items-center justify-center" 
+              className="lg:hidden text-neutral-400 hover:text-white min-h-[36px] sm:min-h-[44px] min-w-[36px] sm:min-w-[44px] flex items-center justify-center flex-shrink-0 ml-1" 
               onClick={handleMenuToggle}
               aria-label="Toggle navigation menu"
             >
-              {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+              {isMenuOpen ? <X size={24} className="sm:w-7 sm:h-7" /> : <Menu size={24} className="sm:w-7 sm:h-7" />}
             </button>
           </div>
         </div>
