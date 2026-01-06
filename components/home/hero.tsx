@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import Image from 'next/image';
 import { Mail, MapPin, Copy, Check, X, ExternalLink } from 'lucide-react';
 
@@ -10,6 +10,7 @@ interface HeroProps {
 const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
   const [showEmailModal, setShowEmailModal] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
+  const copyTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   return (
     <section id="hero" className="relative h-screen flex items-center justify-center overflow-hidden bg-neutral-950">
       {/* Background Container */}
@@ -117,6 +118,8 @@ const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
           <a 
             href="mailto:theunionpdc@gmail.com?subject=Book%20A%20Session&body=Hello,%20I%20would%20like%20to%20book%20a%20session%20at%20The%20Union%20Muay%20Thai%20%26%20Boxing%20Gym."
             onClick={(e) => {
+              e.preventDefault(); // Prevent default link behavior to avoid double-triggering mailto:
+              
               const email = 'theunionpdc@gmail.com';
               const subject = encodeURIComponent('Book A Session');
               const body = encodeURIComponent('Hello, I would like to book a session at The Union Muay Thai & Boxing Gym.');
@@ -135,8 +138,12 @@ const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
                 // Copy to clipboard automatically
                 if (navigator.clipboard) {
                   navigator.clipboard.writeText(email).then(() => {
+                    // Clear any existing timeout before setting new one
+                    if (copyTimeoutRef.current) {
+                      clearTimeout(copyTimeoutRef.current);
+                    }
                     setEmailCopied(true);
-                    setTimeout(() => setEmailCopied(false), 2000);
+                    copyTimeoutRef.current = setTimeout(() => setEmailCopied(false), 2000);
                   }).catch(() => {});
                 }
               }, 300);
@@ -176,8 +183,12 @@ const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
                         onClick={() => {
                           if (navigator.clipboard) {
                             navigator.clipboard.writeText('theunionpdc@gmail.com').then(() => {
+                              // Clear any existing timeout before setting new one
+                              if (copyTimeoutRef.current) {
+                                clearTimeout(copyTimeoutRef.current);
+                              }
                               setEmailCopied(true);
-                              setTimeout(() => setEmailCopied(false), 2000);
+                              copyTimeoutRef.current = setTimeout(() => setEmailCopied(false), 2000);
                             }).catch(() => {});
                           }
                         }}

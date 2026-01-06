@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Mail, Menu, X, Copy, Check, ExternalLink } from 'lucide-react';
 import Image from 'next/image';
 import { Language } from '@/app/data/types';
@@ -15,6 +15,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
   const [shouldRenderMenu, setShouldRenderMenu] = useState(false);
   const [showEmailModal, setShowEmailModal] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
+  const copyTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const handleNavClick = (id: string) => {
     if (isMenuOpen) {
@@ -88,6 +89,8 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
             <a 
               href="mailto:theunionpdc@gmail.com?subject=Join%20The%20Union&body=Hello,%20I%20would%20like%20to%20join%20The%20Union%20Muay%20Thai%20%26%20Boxing%20Gym."
               onClick={(e) => {
+                e.preventDefault(); // Prevent default link behavior to avoid double-triggering mailto:
+                
                 const email = 'theunionpdc@gmail.com';
                 const subject = encodeURIComponent('Join The Union');
                 const body = encodeURIComponent('Hello, I would like to join The Union Muay Thai & Boxing Gym.');
@@ -106,8 +109,12 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
                   // Copy to clipboard automatically
                   if (navigator.clipboard) {
                     navigator.clipboard.writeText(email).then(() => {
+                      // Clear any existing timeout before setting new one
+                      if (copyTimeoutRef.current) {
+                        clearTimeout(copyTimeoutRef.current);
+                      }
                       setEmailCopied(true);
-                      setTimeout(() => setEmailCopied(false), 2000);
+                      copyTimeoutRef.current = setTimeout(() => setEmailCopied(false), 2000);
                     }).catch(() => {});
                   }
                 }, 300);
@@ -147,8 +154,12 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
                           onClick={() => {
                             if (navigator.clipboard) {
                               navigator.clipboard.writeText('theunionpdc@gmail.com').then(() => {
+                                // Clear any existing timeout before setting new one
+                                if (copyTimeoutRef.current) {
+                                  clearTimeout(copyTimeoutRef.current);
+                                }
                                 setEmailCopied(true);
-                                setTimeout(() => setEmailCopied(false), 2000);
+                                copyTimeoutRef.current = setTimeout(() => setEmailCopied(false), 2000);
                               }).catch(() => {});
                             }
                           }}
