@@ -171,10 +171,13 @@ const jsonLd = {
   // The Bridge: These link your old identities to the new one.
   "alternateName": [
     "THE UNION",                      // Common colloquial name
+    "The Union Gym",
+    "The Union Gym in Playa del Carmen",
     "theunionpdc",                     // Matches the Twitter/Insta handle (people search this!)
     "The Union PDC",                  // Most common legacy name
     "The union. pdc",                 // Matches specific legacy social handle
-    "The union, Boxing gym",
+    "THE UNION Muay Thai, Boxing, Physical Conditioning",
+    "The Union boxing gym",
     "The Union Muay Thai Boxing Gym",  // Common colloquial name
     "The Union Muay Thai Playa del Carmen" // Strong SEO variation
   ],
