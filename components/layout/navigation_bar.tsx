@@ -13,6 +13,7 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [shouldRenderMenu, setShouldRenderMenu] = useState(false);
+  const [showEmailToast, setShowEmailToast] = useState(false);
 
   const handleNavClick = (id: string) => {
     if (isMenuOpen) {
@@ -86,35 +87,32 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
             <a 
               href="mailto:theunionpdc@gmail.com?subject=Join%20The%20Union&body=Hello,%20I%20would%20like%20to%20join%20The%20Union%20Muay%20Thai%20%26%20Boxing%20Gym."
               onClick={(e) => {
-                // Force mailto: to work with multiple fallback methods
                 const email = 'theunionpdc@gmail.com';
                 const subject = encodeURIComponent('Join The Union');
                 const body = encodeURIComponent('Hello, I would like to join The Union Muay Thai & Boxing Gym.');
                 const mailtoLink = `mailto:${email}?subject=${subject}&body=${body}`;
                 
-                // Try multiple methods to ensure mailto: works
+                // Try to open mailto: link
                 try {
-                  // Method 1: Standard mailto: (already in href, but ensure it triggers)
                   window.location.href = mailtoLink;
                   
-                  // Method 2: Fallback - create a temporary link and click it
+                  // Show email address in toast after a delay (in case mailto: doesn't work)
                   setTimeout(() => {
-                    const tempLink = document.createElement('a');
-                    tempLink.href = mailtoLink;
-                    tempLink.style.display = 'none';
-                    document.body.appendChild(tempLink);
-                    tempLink.click();
-                    document.body.removeChild(tempLink);
-                  }, 50);
-                  
-                  // Method 3: If all else fails, copy email to clipboard
-                  setTimeout(() => {
+                    setShowEmailToast(true);
+                    // Copy to clipboard as backup
                     if (navigator.clipboard) {
                       navigator.clipboard.writeText(email).catch(() => {});
                     }
-                  }, 200);
+                    // Hide toast after 4 seconds
+                    setTimeout(() => setShowEmailToast(false), 4000);
+                  }, 500);
                 } catch (error) {
-                  // Silent fallback - mailto: should still work via href
+                  // Show email if mailto: fails
+                  setShowEmailToast(true);
+                  if (navigator.clipboard) {
+                    navigator.clipboard.writeText(email).catch(() => {});
+                  }
+                  setTimeout(() => setShowEmailToast(false), 4000);
                 }
               }}
               className="bg-muay-red hover:bg-muay-red/90 text-white min-w-[150px] sm:min-w-[180px] h-10 px-5 rounded font-teko text-lg uppercase tracking-wide transition-all flex items-center justify-center gap-2 shadow-lg active:scale-95"
@@ -122,6 +120,19 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
               <Mail className="w-5 h-5" />
               <span className="hidden sm:inline">{t.nav.cta}</span>
             </a>
+            {/* Email Toast Notification */}
+            {showEmailToast && (
+              <div className="fixed top-24 right-4 bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2">
+                <div className="flex items-center gap-3">
+                  <Mail className="w-5 h-5 text-accent" />
+                  <div>
+                    <p className="text-white font-teko text-sm uppercase">Email:</p>
+                    <p className="text-accent font-bold text-lg">theunionpdc@gmail.com</p>
+                    <p className="text-neutral-400 text-xs mt-1">(Copied to clipboard)</p>
+                  </div>
+                </div>
+              </div>
+            )}
             <button 
               className="lg:hidden text-neutral-400 hover:text-white min-h-[44px] min-w-[44px] flex items-center justify-center" 
               onClick={handleMenuToggle}
