@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Globe, Mail, Menu, X } from 'lucide-react';
 import Image from 'next/image';
 import { Language } from '@/app/data/types';
