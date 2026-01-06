@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Menu, X } from 'lucide-react';
+import { Mail, Menu, X, Copy, Check, ExternalLink } from 'lucide-react';
 import Image from 'next/image';
 import { Language } from '@/app/data/types';
 
@@ -13,7 +13,8 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [shouldRenderMenu, setShouldRenderMenu] = useState(false);
-  const [showEmailToast, setShowEmailToast] = useState(false);
+  const [showEmailModal, setShowEmailModal] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
 
   const handleNavClick = (id: string) => {
     if (isMenuOpen) {
@@ -92,43 +93,107 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
                 const body = encodeURIComponent('Hello, I would like to join The Union Muay Thai & Boxing Gym.');
                 const mailtoLink = `mailto:${email}?subject=${subject}&body=${body}`;
                 
-                // Try to open mailto: link
+                // Try to open mailto: link first
                 try {
                   window.location.href = mailtoLink;
-                  
-                  // Show email address in toast after a delay (in case mailto: doesn't work)
-                  setTimeout(() => {
-                    setShowEmailToast(true);
-                    // Copy to clipboard as backup
-                    if (navigator.clipboard) {
-                      navigator.clipboard.writeText(email).catch(() => {});
-                    }
-                    // Hide toast after 4 seconds
-                    setTimeout(() => setShowEmailToast(false), 4000);
-                  }, 500);
                 } catch (error) {
-                  // Show email if mailto: fails
-                  setShowEmailToast(true);
-                  if (navigator.clipboard) {
-                    navigator.clipboard.writeText(email).catch(() => {});
-                  }
-                  setTimeout(() => setShowEmailToast(false), 4000);
+                  // Silent fallback
                 }
+                
+                // Show modal after a short delay (in case mailto: doesn't work)
+                setTimeout(() => {
+                  setShowEmailModal(true);
+                  // Copy to clipboard automatically
+                  if (navigator.clipboard) {
+                    navigator.clipboard.writeText(email).then(() => {
+                      setEmailCopied(true);
+                      setTimeout(() => setEmailCopied(false), 2000);
+                    }).catch(() => {});
+                  }
+                }, 300);
               }}
               className="bg-muay-red hover:bg-muay-red/90 text-white min-w-[150px] sm:min-w-[180px] h-10 px-5 rounded font-teko text-lg uppercase tracking-wide transition-all flex items-center justify-center gap-2 shadow-lg active:scale-95"
             >
               <Mail className="w-5 h-5" />
               <span className="hidden sm:inline">{t.nav.cta}</span>
             </a>
-            {/* Email Toast Notification */}
-            {showEmailToast && (
-              <div className="fixed top-24 right-4 bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2">
-                <div className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-accent" />
-                  <div>
-                    <p className="text-white font-teko text-sm uppercase">Email:</p>
-                    <p className="text-accent font-bold text-lg">theunionpdc@gmail.com</p>
-                    <p className="text-neutral-400 text-xs mt-1">(Copied to clipboard)</p>
+            {/* Email Modal */}
+            {showEmailModal && (
+              <div 
+                className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4"
+                onClick={() => setShowEmailModal(false)}
+              >
+                <div 
+                  className="bg-neutral-900 border border-neutral-700 rounded-lg p-6 max-w-md w-full shadow-2xl"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-teko text-2xl uppercase text-white">Contact Us</h3>
+                    <button
+                      onClick={() => setShowEmailModal(false)}
+                      className="text-neutral-400 hover:text-white transition-colors"
+                      aria-label="Close"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-neutral-800 rounded-lg p-4 border border-neutral-700">
+                      <p className="text-neutral-400 font-teko text-sm uppercase mb-2">Email Address:</p>
+                      <div className="flex items-center gap-2">
+                        <p className="text-accent font-bold text-lg flex-1">theunionpdc@gmail.com</p>
+                        <button
+                          onClick={() => {
+                            if (navigator.clipboard) {
+                              navigator.clipboard.writeText('theunionpdc@gmail.com').then(() => {
+                                setEmailCopied(true);
+                                setTimeout(() => setEmailCopied(false), 2000);
+                              }).catch(() => {});
+                            }
+                          }}
+                          className="bg-neutral-700 hover:bg-neutral-600 p-2 rounded transition-colors"
+                          aria-label="Copy email"
+                        >
+                          {emailCopied ? (
+                            <Check className="w-4 h-4 text-green-400" />
+                          ) : (
+                            <Copy className="w-4 h-4 text-white" />
+                          )}
+                        </button>
+                      </div>
+                      {emailCopied && (
+                        <p className="text-green-400 text-xs mt-2 font-teko uppercase">Copied!</p>
+                      )}
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <a
+                        href="https://mail.google.com/mail/?view=cm&fs=1&to=theunionpdc@gmail.com&su=Join%20The%20Union&body=Hello,%20I%20would%20like%20to%20join%20The%20Union%20Muay%20Thai%20%26%20Boxing%20Gym."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded-lg p-3 transition-colors group"
+                      >
+                        <div className="flex items-center gap-3">
+                          <Mail className="w-5 h-5 text-accent" />
+                          <span className="font-teko text-white uppercase">Open Gmail</span>
+                        </div>
+                        <ExternalLink className="w-4 h-4 text-neutral-400 group-hover:text-white transition-colors" />
+                      </a>
+                      
+                      <a
+                        href="https://outlook.live.com/mail/0/deeplink/compose?to=theunionpdc@gmail.com&subject=Join%20The%20Union&body=Hello,%20I%20would%20like%20to%20join%20The%20Union%20Muay%20Thai%20%26%20Boxing%20Gym."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded-lg p-3 transition-colors group"
+                      >
+                        <div className="flex items-center gap-3">
+                          <Mail className="w-5 h-5 text-accent" />
+                          <span className="font-teko text-white uppercase">Open Outlook</span>
+                        </div>
+                        <ExternalLink className="w-4 h-4 text-neutral-400 group-hover:text-white transition-colors" />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
