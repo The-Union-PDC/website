@@ -113,7 +113,39 @@ const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
           className="flex flex-col sm:flex-row gap-5 justify-center animate-fade-in-up-delay-3"
         >
           <a 
-            href="mailto:theunionpdc@gmail.com" 
+            href="mailto:theunionpdc@gmail.com?subject=Book%20A%20Session&body=Hello,%20I%20would%20like%20to%20book%20a%20session%20at%20The%20Union%20Muay%20Thai%20%26%20Boxing%20Gym."
+            onClick={(e) => {
+              // Force mailto: to work with multiple fallback methods
+              const email = 'theunionpdc@gmail.com';
+              const subject = encodeURIComponent('Book A Session');
+              const body = encodeURIComponent('Hello, I would like to book a session at The Union Muay Thai & Boxing Gym.');
+              const mailtoLink = `mailto:${email}?subject=${subject}&body=${body}`;
+              
+              // Try multiple methods to ensure mailto: works
+              try {
+                // Method 1: Standard mailto: (already in href, but ensure it triggers)
+                window.location.href = mailtoLink;
+                
+                // Method 2: Fallback - create a temporary link and click it
+                setTimeout(() => {
+                  const tempLink = document.createElement('a');
+                  tempLink.href = mailtoLink;
+                  tempLink.style.display = 'none';
+                  document.body.appendChild(tempLink);
+                  tempLink.click();
+                  document.body.removeChild(tempLink);
+                }, 50);
+                
+                // Method 3: If all else fails, copy email to clipboard
+                setTimeout(() => {
+                  if (navigator.clipboard) {
+                    navigator.clipboard.writeText(email).catch(() => {});
+                  }
+                }, 200);
+              } catch (error) {
+                // Silent fallback - mailto: should still work via href
+              }
+            }}
             className="group bg-muay-red hover:bg-muay-red/90 text-white min-w-[280px] h-[72px] rounded-sm font-teko text-3xl uppercase tracking-wide transition-all shadow-2xl flex items-center justify-center gap-3 active:scale-95"
           >
             <Mail className="w-7 h-7" />

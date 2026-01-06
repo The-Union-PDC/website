@@ -84,7 +84,39 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
               {lang === 'en' ? 'EN' : 'MX'}
             </button>
             <a 
-              href="mailto:theunionpdc@gmail.com" 
+              href="mailto:theunionpdc@gmail.com?subject=Join%20The%20Union&body=Hello,%20I%20would%20like%20to%20join%20The%20Union%20Muay%20Thai%20%26%20Boxing%20Gym."
+              onClick={(e) => {
+                // Force mailto: to work with multiple fallback methods
+                const email = 'theunionpdc@gmail.com';
+                const subject = encodeURIComponent('Join The Union');
+                const body = encodeURIComponent('Hello, I would like to join The Union Muay Thai & Boxing Gym.');
+                const mailtoLink = `mailto:${email}?subject=${subject}&body=${body}`;
+                
+                // Try multiple methods to ensure mailto: works
+                try {
+                  // Method 1: Standard mailto: (already in href, but ensure it triggers)
+                  window.location.href = mailtoLink;
+                  
+                  // Method 2: Fallback - create a temporary link and click it
+                  setTimeout(() => {
+                    const tempLink = document.createElement('a');
+                    tempLink.href = mailtoLink;
+                    tempLink.style.display = 'none';
+                    document.body.appendChild(tempLink);
+                    tempLink.click();
+                    document.body.removeChild(tempLink);
+                  }, 50);
+                  
+                  // Method 3: If all else fails, copy email to clipboard
+                  setTimeout(() => {
+                    if (navigator.clipboard) {
+                      navigator.clipboard.writeText(email).catch(() => {});
+                    }
+                  }, 200);
+                } catch (error) {
+                  // Silent fallback - mailto: should still work via href
+                }
+              }}
               className="bg-muay-red hover:bg-muay-red/90 text-white min-w-[150px] sm:min-w-[180px] h-10 px-5 rounded font-teko text-lg uppercase tracking-wide transition-all flex items-center justify-center gap-2 shadow-lg active:scale-95"
             >
               <Mail className="w-5 h-5" />
