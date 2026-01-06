@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Globe, Mail, Menu, X } from 'lucide-react';
+import { Mail, Menu, X } from 'lucide-react';
 import Image from 'next/image';
 import { Language } from '@/app/data/types';
 
@@ -78,10 +78,10 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
             <button 
               onClick={toggleLang}
               aria-label="Toggle language"
-              className="flex items-center justify-center gap-1 font-teko text-lg hover:text-muay-red transition-colors border border-neutral-700 w-16 h-10 rounded bg-neutral-900 min-h-[44px]"
+              className="flex items-center justify-center gap-1.5 font-teko text-lg hover:text-muay-red transition-colors border border-neutral-700 w-16 h-10 rounded bg-neutral-900 min-h-[44px]"
             >
-              <Globe className="w-4 h-4" />
-              {lang === 'en' ? 'EN' : 'MX'}
+              <span className="text-xl leading-none flex items-center">{lang === 'en' ? '🇺🇸' : '🇲🇽'}</span>
+              <span className="leading-none flex items-center">{lang === 'en' ? 'EN' : 'MX'}</span>
             </button>
             <a 
               href="mailto:theunionpdc@gmail.com?subject=Join%20The%20Union&body=Hello,%20I%20would%20like%20to%20join%20The%20Union%20Muay%20Thai%20%26%20Boxing%20Gym."
