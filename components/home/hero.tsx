@@ -30,7 +30,7 @@ const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/80 z-10"></div>
       </div>
       
-      <div className="relative z-20 text-center px-4 max-w-6xl mx-auto">
+      <div className="relative z-30 text-center px-4 max-w-6xl mx-auto">
         <h1 
           className="font-banditos text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[0.9] mb-6 uppercase drop-shadow-2xl max-w-5xl mx-auto animate-fade-in-up-delay-1"
         >
@@ -148,7 +148,7 @@ const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
                 }
               }, 300);
             }}
-            className="group bg-muay-red hover:bg-muay-red/90 text-white min-w-[280px] h-[72px] rounded-sm font-teko text-3xl uppercase tracking-wide transition-all shadow-2xl flex items-center justify-center gap-3 active:scale-95"
+            className="group bg-muay-red hover:bg-muay-red/90 text-white min-w-[280px] h-[72px] rounded-sm font-teko text-3xl uppercase tracking-wide transition-all shadow-2xl flex items-center justify-center gap-3 active:scale-95 relative z-30"
           >
             <Mail className="w-7 h-7" />
             {t.hero.bookCta}
@@ -156,7 +156,8 @@ const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
           {/* Email Modal */}
           {showEmailModal && (
             <div 
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4 min-h-screen"
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4"
+              style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0 }}
               onClick={() => setShowEmailModal(false)}
             >
               <div 

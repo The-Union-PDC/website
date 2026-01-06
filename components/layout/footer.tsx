@@ -1,5 +1,5 @@
-import React from 'react';
-import { MapPin, Phone, Mail, Facebook, Instagram, Youtube, Linkedin } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { MapPin, Phone, Mail, Facebook, Instagram, Youtube, Linkedin, Copy, Check, X, ExternalLink } from 'lucide-react';
 import Image from 'next/image';
 import { TikTokIcon, PinterestIcon, ThreadsIcon, XIcon } from '../shared/icons';
 
@@ -10,7 +10,56 @@ interface FooterProps {
 }
 
 const Footer: React.FC<FooterProps> = ({ t, scrollToSection, areasServed }) => {
+  const [showEmailModal, setShowEmailModal] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+  const copyTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const mapUrl = "https://maps.google.com/maps?ll=20.63755,-87.065688&z=16&t=m&hl=en&gl=MX&mapclient=embed&cid=10388853091040901055";
+  
+  const handleEmailClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    
+    const email = 'theunionpdc@gmail.com';
+    const subject = encodeURIComponent('Contact The Union');
+    const body = encodeURIComponent('Hello, I would like to contact The Union Muay Thai & Boxing Gym.');
+    const mailtoLink = `mailto:${email}?subject=${subject}&body=${body}`;
+    
+    try {
+      window.location.href = mailtoLink;
+    } catch (error) {
+      // Silent fallback
+    }
+    
+    setTimeout(() => {
+      setShowEmailModal(true);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(email).then(() => {
+          if (copyTimeoutRef.current) {
+            clearTimeout(copyTimeoutRef.current);
+          }
+          setEmailCopied(true);
+          copyTimeoutRef.current = setTimeout(() => setEmailCopied(false), 2000);
+        }).catch(() => {});
+      }
+    }, 300);
+  };
+
+  const closeEmailModal = () => {
+    setShowEmailModal(false);
+    setEmailCopied(false);
+  };
+
+  const copyEmailToClipboard = () => {
+    const email = 'theunionpdc@gmail.com';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(email).then(() => {
+        if (copyTimeoutRef.current) {
+          clearTimeout(copyTimeoutRef.current);
+        }
+        setEmailCopied(true);
+        copyTimeoutRef.current = setTimeout(() => setEmailCopied(false), 2000);
+      }).catch(() => {});
+    }
+  };
   
   const socials = [
     { name: 'Facebook', url: 'https://www.facebook.com/TheUnionMuayThaiPlayadelCarmen', icon: <Facebook className="w-5 h-5" /> },
@@ -91,7 +140,13 @@ const Footer: React.FC<FooterProps> = ({ t, scrollToSection, areasServed }) => {
              </div>
              <div className="flex gap-4 items-center">
                 <Mail className="w-5 h-5 text-accent" />
-                <a href="mailto:theunionpdc@gmail.com" className="text-lg font-bold text-white hover:text-accent transition-colors">theunionpdc@gmail.com</a>
+                <a 
+                  href="mailto:theunionpdc@gmail.com" 
+                  onClick={handleEmailClick}
+                  className="text-lg font-bold text-white hover:text-accent transition-colors"
+                >
+                  theunionpdc@gmail.com
+                </a>
              </div>
           </div>
         </div>
@@ -108,6 +163,84 @@ const Footer: React.FC<FooterProps> = ({ t, scrollToSection, areasServed }) => {
           </ul>
         </div>
       </div>
+
+      {/* Email Modal */}
+      {showEmailModal && (
+        <div 
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4"
+          style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0 }}
+          onClick={closeEmailModal}
+        >
+          <div 
+            className="bg-neutral-900 border border-neutral-700 rounded-lg p-6 max-w-md w-full shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-teko text-2xl uppercase text-white">Contact Us</h3>
+              <button
+                onClick={closeEmailModal}
+                className="text-neutral-400 hover:text-white transition-colors"
+                aria-label="Close"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            
+            <div className="space-y-4">
+              <div className="bg-neutral-800 rounded-lg p-4 border border-neutral-700">
+                <p className="text-neutral-400 font-teko text-sm uppercase mb-2">Email Address:</p>
+                <div className="flex items-center gap-2">
+                  <p className="text-accent font-bold text-lg flex-1">theunionpdc@gmail.com</p>
+                  <button
+                    onClick={copyEmailToClipboard}
+                    className="bg-neutral-700 hover:bg-neutral-600 p-2 rounded transition-colors"
+                    aria-label="Copy email"
+                  >
+                    {emailCopied ? (
+                      <Check className="w-4 h-4 text-green-400" />
+                    ) : (
+                      <Copy className="w-4 h-4 text-white" />
+                    )}
+                  </button>
+                </div>
+                {emailCopied && (
+                  <p className="text-green-400 text-xs mt-2 font-teko uppercase">Copied!</p>
+                )}
+              </div>
+              
+              <div className="space-y-2">
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=theunionpdc@gmail.com&su=Contact%20The%20Union&body=Hello,%20I%20would%20like%20to%20contact%20The%20Union%20Muay%20Thai%20%26%20Boxing%20Gym."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeEmailModal}
+                  className="flex items-center justify-between bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded-lg p-3 transition-colors group"
+                >
+                  <div className="flex items-center gap-3">
+                    <Mail className="w-5 h-5 text-accent" />
+                    <span className="font-teko text-white uppercase">Open Gmail</span>
+                  </div>
+                  <ExternalLink className="w-4 h-4 text-neutral-400 group-hover:text-white transition-colors" />
+                </a>
+                
+                <a
+                  href="https://outlook.live.com/mail/0/deeplink/compose?to=theunionpdc@gmail.com&subject=Contact%20The%20Union&body=Hello,%20I%20would%20like%20to%20contact%20The%20Union%20Muay%20Thai%20%26%20Boxing%20Gym."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeEmailModal}
+                  className="flex items-center justify-between bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded-lg p-3 transition-colors group"
+                >
+                  <div className="flex items-center gap-3">
+                    <Mail className="w-5 h-5 text-accent" />
+                    <span className="font-teko text-white uppercase">Open Outlook</span>
+                  </div>
+                  <ExternalLink className="w-4 h-4 text-neutral-400 group-hover:text-white transition-colors" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </footer>
   );
 };
