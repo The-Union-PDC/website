@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import { MessageCircle, MapPin } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 
 interface HeroProps {
   t: any;
@@ -113,12 +113,10 @@ const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
           className="flex flex-col sm:flex-row gap-5 justify-center animate-fade-in-up-delay-3"
         >
           <a 
-            href="https://wa.me/529841474454" 
-            target="_blank" 
-            rel="noopener noreferrer" 
+            href="mailto:theunionpdc@gmail.com" 
             className="group bg-muay-red hover:bg-muay-red/90 text-white min-w-[280px] h-[72px] rounded-sm font-teko text-3xl uppercase tracking-wide transition-all shadow-2xl flex items-center justify-center gap-3 active:scale-95"
           >
-            <MessageCircle className="w-7 h-7" />
+            <Mail className="w-7 h-7" />
             {t.hero.bookCta}
           </a>
           <button 

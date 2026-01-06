@@ -99,7 +99,7 @@ export const translations: Record<Language, any> = {
       description: "Located in the heart of Playa del Carmen, Quintana Roo. On 10th Avenue between 42nd and 44th Street. Just 1 block West of the famous 5th Avenue strip.",
       imageCaption: "Front entrance on 10th Avenue",
       ctaMaps: "Open In Maps",
-      ctaWhatsapp: "WhatsApp",
+      ctaWhatsapp: "Call",
     },
     footer: {
       est: "Est. 2012. Old-School Muay Thai & Boxing.",
@@ -208,7 +208,7 @@ export const translations: Record<Language, any> = {
       description: "Ubicado en el corazón de Playa del Carmen, Quintana Roo. En la 10ma Avenida entre la Calle 42 y 44. A solo una cuadra al oeste de la famosa 5ta Avenida.",
       imageCaption: "Entrada principal en la 10ma Avenida",
       ctaMaps: "Abrir en Maps",
-      ctaWhatsapp: "WhatsApp",
+      ctaWhatsapp: "Llamar",
     },
     footer: {
       est: "Est. 2012. Muay Thai y Boxeo de la Vieja Escuela.",

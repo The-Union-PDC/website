@@ -134,7 +134,7 @@ const Location: React.FC<LocationProps> = ({ t }) => {
               {t.location.ctaMaps}
             </a>
             <a 
-              href="https://wa.me/529841474454" 
+              href="tel:+529841474454" 
               className="flex-1 bg-neutral-800 text-white min-h-[64px] px-8 py-4 rounded font-teko text-2xl font-bold uppercase hover:bg-neutral-700 transition-colors flex items-center gap-3 justify-center border border-neutral-700"
             >
               <Phone className="w-6 h-6" />
