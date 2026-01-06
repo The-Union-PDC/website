@@ -213,6 +213,7 @@ const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
                       href="https://mail.google.com/mail/?view=cm&fs=1&to=theunionpdc@gmail.com&su=Book%20A%20Session&body=Hello,%20I%20would%20like%20to%20book%20a%20session%20at%20The%20Union%20Muay%20Thai%20%26%20Boxing%20Gym."
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => setShowEmailModal(false)}
                       className="flex items-center justify-between bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded-lg p-3 transition-colors group"
                     >
                       <div className="flex items-center gap-3">
@@ -226,6 +227,7 @@ const Hero: React.FC<HeroProps> = ({ t, scrollToSection }) => {
                       href="https://outlook.live.com/mail/0/deeplink/compose?to=theunionpdc@gmail.com&subject=Book%20A%20Session&body=Hello,%20I%20would%20like%20to%20book%20a%20session%20at%20The%20Union%20Muay%20Thai%20%26%20Boxing%20Gym."
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => setShowEmailModal(false)}
                       className="flex items-center justify-between bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded-lg p-3 transition-colors group"
                     >
                       <div className="flex items-center gap-3">
