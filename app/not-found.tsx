@@ -74,9 +74,7 @@ export default function NotFound() {
               <span className="transition-transform group-hover:translate-x-1">→</span>
             </Link>
             <a
-              href="https://wa.me/529841474454"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="tel:+529841474454"
               className="bg-white/10 backdrop-blur-md border-2 border-white/40 hover:bg-white hover:text-black text-white min-w-[280px] h-[64px] rounded-sm font-teko text-2xl uppercase transition-all flex items-center justify-center gap-3 active:scale-95"
             >
               Contact Us

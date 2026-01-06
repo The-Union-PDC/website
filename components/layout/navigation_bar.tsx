@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Globe, MessageCircle, Menu, X } from 'lucide-react';
+import { Globe, Mail, Menu, X } from 'lucide-react';
 import Image from 'next/image';
 import { Language } from '@/app/data/types';
 
@@ -70,12 +70,10 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
               {lang === 'en' ? 'EN' : 'MX'}
             </button>
             <a 
-              href="https://wa.me/529841474454" 
-              target="_blank" 
-              rel="noopener noreferrer" 
+              href="mailto:theunionpdc@gmail.com" 
               className="bg-muay-red hover:bg-muay-red/90 text-white min-w-[150px] sm:min-w-[180px] h-10 px-5 rounded font-teko text-lg uppercase tracking-wide transition-all flex items-center justify-center gap-2 shadow-lg active:scale-95"
             >
-              <MessageCircle className="w-5 h-5" />
+              <Mail className="w-5 h-5" />
               <span className="hidden sm:inline">{t.nav.cta}</span>
             </a>
             <button 
