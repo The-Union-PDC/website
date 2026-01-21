@@ -18,8 +18,8 @@ const Legal: React.FC<LegalProps> = ({ t }) => {
       // Bold key phrases for accessibility
       const lowerPart = trimmed.toLowerCase();
       
-      // Check for year + gym name (starts with 2025)
-      if (trimmed.match(/^2025/i)) {
+      // Check for year + gym name (starts with 2026)
+      if (trimmed.match(/^2026/i)) {
         result.push(<strong key={`part-${index}`}>{trimmed}</strong>);
       }
       // Check for "All rights reserved" or Spanish equivalent
@@ -49,6 +49,9 @@ const Legal: React.FC<LegalProps> = ({ t }) => {
       <div className="max-w-7xl mx-auto px-4">
         <p className="text-white text-[10px] md:text-xs uppercase font-bold tracking-[0.3em] max-w-2xl mx-auto">
           {parseLegalText(t.footer.legal)}
+        </p>
+        <p className="text-white text-[10px] md:text-xs uppercase font-bold tracking-[0.3em] max-w-2xl mx-auto mt-2">
+          - <a href="https://jeffersonsanchez.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">Jefferson G. Sanchez</a>
         </p>
       </div>
     </div>
