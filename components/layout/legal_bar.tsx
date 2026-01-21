@@ -7,11 +7,22 @@ interface LegalProps {
 const Legal: React.FC<LegalProps> = ({ t }) => {
   // Parse legal text to bold key parts and link design credit
   const parseLegalText = (text: string) => {
+    // First, check if the text contains the design credit and handle it specially
+    // This prevents the period in "G." from breaking the name when splitting
+    const creditName = 'Jefferson G. Sanchez';
+    const hasCredit = text.includes(creditName);
+    
     // Split by periods to handle each sentence
     const parts = text.split('.');
     const result: React.ReactNode[] = [];
+    let skipNext = false; // Flag to skip next part if it's part of the credit name
     
     parts.forEach((part, index) => {
+      if (skipNext) {
+        skipNext = false;
+        return;
+      }
+      
       const trimmed = part.trim();
       if (!trimmed) return;
       
@@ -28,12 +39,20 @@ const Legal: React.FC<LegalProps> = ({ t }) => {
       }
       // Check for "Built by and for" or Spanish equivalent
       else if (lowerPart.includes('built by and for') || lowerPart.includes('hecho por y para')) {
-        // Check if this part contains the design credit
-        if (trimmed.includes('Jefferson G. Sanchez')) {
-          // Split to separate the text before the name and the name itself
-          const creditIndex = trimmed.indexOf('Jefferson G. Sanchez');
+        // Check if this part or the next part contains the design credit
+        // Handle case where "Jefferson G. Sanchez" is split across parts
+        const nextPart = index < parts.length - 1 ? parts[index + 1]?.trim() : '';
+        const combinedPart = trimmed + (nextPart && nextPart === 'Sanchez' ? '. ' + nextPart : '');
+        
+        if (hasCredit && (trimmed.includes('Jefferson G') || combinedPart.includes(creditName))) {
+          // Find where the credit name starts
+          let creditIndex = trimmed.indexOf('Jefferson G');
+          if (creditIndex === -1 && nextPart === 'Sanchez') {
+            // Name is split: "Jefferson G" in current part, "Sanchez" in next
+            creditIndex = trimmed.length;
+          }
+          
           const beforeCredit = trimmed.substring(0, creditIndex).trim();
-          const creditName = 'Jefferson G. Sanchez';
           
           if (beforeCredit) {
             result.push(<strong key={`part-${index}-before`}>{beforeCredit} - </strong>);
@@ -53,18 +72,33 @@ const Legal: React.FC<LegalProps> = ({ t }) => {
               {creditName}
             </a>
           );
+          
+          // Skip next part if it's "Sanchez"
+          if (nextPart === 'Sanchez') {
+            skipNext = true;
+            // Add period after the link (original text ends with period after Sanchez)
+            result.push('.');
+          } else {
+            // Add period after the link if there's a next part
+            if (index < parts.length - 1) {
+              result.push('. ');
+            }
+          }
         } else {
           result.push(<strong key={`part-${index}`}>{trimmed}</strong>);
+          // Add period separator (except for last part)
+          if (index < parts.length - 1) {
+            result.push('. ');
+          }
         }
       }
       // Regular text
       else {
         result.push(<span key={`part-${index}`}>{trimmed}</span>);
-      }
-      
-      // Add period separator (except for last part)
-      if (index < parts.length - 1) {
-        result.push('. ');
+        // Add period separator (except for last part)
+        if (index < parts.length - 1) {
+          result.push('. ');
+        }
       }
     });
     
