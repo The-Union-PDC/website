@@ -105,7 +105,8 @@ export const translations: Record<Language, any> = {
       est: "Est. 2012. Old-School Muay Thai & Boxing.",
       quickLinks: "Quick Links",
       areasServed: "Areas Served",
-      legal: "2026 The Union Muay Thai & Boxing Gym. All rights reserved. Built by and for Loco Fighters - Jefferson G. Sanchez.",
+      copyright: "2026 The Union Muay Thai & Boxing Gym. All rights reserved.",
+      designCredit: "Built by and for Loco Fighters - Jefferson G. Sanchez.",
     }
   },
   'es-MX': {
@@ -214,7 +215,8 @@ export const translations: Record<Language, any> = {
       est: "Est. 2012. Muay Thai y Boxeo de la Vieja Escuela.",
       quickLinks: "Enlaces",
       areasServed: "Zonas",
-      legal: "2026 The Union Muay Thai & Boxing Gym. Todos los derechos reservados. Hecho por y para Loco Fighters - Jefferson G. Sanchez.",
+      copyright: "2026 The Union Muay Thai & Boxing Gym. Todos los derechos reservados.",
+      designCredit: "Hecho por y para Loco Fighters - Jefferson G. Sanchez.",
     }
   }
 };
