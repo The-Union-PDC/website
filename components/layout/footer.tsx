@@ -67,7 +67,7 @@ const Footer: React.FC<FooterProps> = ({ t, scrollToSection, areasServed }) => {
     { name: 'Youtube', url: 'https://www.youtube.com/@theunionmuaythaiboxing', icon: <Youtube className="w-5 h-5" /> },
     { name: 'TikTok', url: 'https://www.tiktok.com/@the.union.pdc', icon: <TikTokIcon className="w-5 h-5" /> },
     { name: 'Pinterest', url: 'https://www.pinterest.com/TheUnionMuayThaiBoxing', icon: <PinterestIcon className="w-5 h-5" /> },
-    { name: 'Threads', url: 'https://www.threads.net/@theunionmuaythaiboxing', icon: <ThreadsIcon className="w-5 h-5" /> },
+    { name: 'Threads', url: 'https://www.threads.com/@theunionmuaythaiboxing', icon: <ThreadsIcon className="w-5 h-5" /> },
     { name: 'X', url: 'https://x.com/theuniongym', icon: <XIcon className="w-5 h-5" /> },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/company/the-union-muay-thai-boxing-gym', icon: <Linkedin className="w-5 h-5" /> },
   ];
@@ -78,7 +78,7 @@ const Footer: React.FC<FooterProps> = ({ t, scrollToSection, areasServed }) => {
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollToSection('hero')}>
             <div className="relative h-16 w-16">
                 <Image 
-                  src="/images/the-union-muay-thai-boxing-gym-favicon.jpg" 
+                  src="/images/the-union-muay-thai-boxing-gym-favicon.png" 
                   alt="The Union Muay Thai & Boxing Gym logo" 
                   width={64}
                   height={64}

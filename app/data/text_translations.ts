@@ -215,7 +215,8 @@ export const translations: Record<Language, any> = {
       est: "Est. 2012. Muay Thai y Boxeo de la Vieja Escuela.",
       quickLinks: "Enlaces",
       areasServed: "Zonas",
-      copyright: "2026 The Union Muay Thai & Boxing Gym. Todos los derechos reservados.",
+      copyrightLine1: "2026 The Union Muay Thai & Boxing Gym.",
+      copyrightLine2: "Todos los derechos reservados.",
       designCredit: "Hecho por y para Loco Fighters - Jefferson G. Sanchez.",
     }
   }

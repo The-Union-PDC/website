@@ -48,7 +48,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
             <div className="flex items-center gap-1.5 sm:gap-3">
               <div className="relative h-8 w-8 sm:h-12 sm:w-12">
                 <Image 
-                  src="/images/the-union-muay-thai-boxing-gym-favicon.jpg" 
+                  src="/images/the-union-muay-thai-boxing-gym-favicon.png" 
                   alt="The Union Muay Thai & Boxing Gym logo" 
                   width={48}
                   height={48}

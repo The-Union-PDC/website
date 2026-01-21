@@ -80,7 +80,7 @@ export const metadata: Metadata = {
   },
   //  CORE SEO:
   // Title: Appears in the browser tab and the big blue link on Google. (Max 60 chars)
-  title: "The Union Muay Thai & Boxing Gym | Playa del Carmen",
+  title: "Muay Thai & Boxing Gym Playa del Carmen | The Union",
   // Description: The gray text under the link on Google. (Max 160 chars)
   description: "Train old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike at the Union gym. All levels welcome. Near 5th Ave. Join the Loco Fighters!",
   // Canonical URL
@@ -96,7 +96,7 @@ export const metadata: Metadata = {
   // OPEN GRAPH (Social Sharing):
   // This controls how your link looks when shared on Facebook, WhatsApp, LinkedIn, iMessage.
   openGraph: {
-    title: "The Union Muay Thai & Boxing Gym | Playa del Carmen",
+    title: "Muay Thai & Boxing Gym Playa del Carmen | The Union",
     description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels.",
     url: 'https://www.theunionmuaythaiboxing.com',
     siteName: 'The Union Muay Thai & Boxing Gym',
@@ -117,7 +117,7 @@ export const metadata: Metadata = {
   // 'summary_large_image' ensures you get the big photo card, not a tiny thumbnail.
   twitter: {
     card: 'summary_large_image',
-    title: "The Union Muay Thai & Boxing Gym | Playa del Carmen",
+    title: "Muay Thai & Boxing Gym Playa del Carmen | The Union",
     description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels.",
     images: ['https://www.theunionmuaythaiboxing.com/images/the-union-muay-thai-boxing-gym-og-image.jpg'],
   },
@@ -126,8 +126,6 @@ export const metadata: Metadata = {
   icons: {
     // The "Old School" fallback (browsers find this automatically if in /public, but listing it is safe)
     shortcut: '/favicon.ico',
-    // The "Modern" High-Res Icon (Your specific JPG)
-    icon: '/images/the-union-muay-thai-boxing-gym-favicon.jpg',
     // The iPhone/iPad Home Screen Icon
     apple: '/apple-touch-icon.png',
   },
@@ -425,17 +423,17 @@ const jsonLd = {
     {
       // JEFFERSON (The Hybrid Operator)
       "@type": "Person",
-      "@id": "https://jeffersonsanchez.com/#person",
+      "@id": "https://www.jeffersonsanchez.com/#person",
       "name": "Jefferson G. Sanchez",
       "jobTitle": "Digital Strategist & Fight Team",
-      "url": "https://jeffersonsanchez.com",
+      "url": "https://www.jeffersonsanchez.com",
       // Your skills mix Business Strategy AND Fighting
       "knowsAbout": ["Business Strategy", "Web Development", "Digital Operations", "Muay Thai", "Combat Sports"],
       "sameAs": [
         "https://www.linkedin.com/in/jeffersonsanchez/",
         "https://github.com/jefferson-g-sanchez",
         "https://www.crunchbase.com/person/jefferson-sanchez-4ef2",
-        "https://jeffersonsanchez.com/",
+        "https://wwww.jeffersonsanchez.com/",
         "https://scholar.google.com/citations?user=VuwniGQAAAAJ",
         "https://orcid.org/0009-0004-9437-0498",
         "https://mit.academia.edu/jeffersonsanchez",
@@ -530,7 +528,7 @@ const jsonLd = {
       "@type": "WebPage",
       "@id": "https://www.theunionmuaythaiboxing.com/#webpage",
       "url": "https://www.theunionmuaythaiboxing.com",
-      "name": "The Union Muay Thai & Boxing Gym | Playa del Carmen",
+      "name": "Muay Thai & Boxing Gym Playa del Carmen | The Union",
       "isPartOf": { "@id": "https://www.theunionmuaythaiboxing.com/#website" },
       "about": { "@id": "https://www.theunionmuaythaiboxing.com/#gym" },
       "primaryImageOfPage": {
@@ -629,6 +627,15 @@ export default function RootLayout({
     // Anchor Links in the Navbar (e.g., clicking "Location" slides down instead of snapping).
     <html lang="en" className="scroll-smooth">
       <head>
+        {/* 
+        -----------------------------------------------------------------------------
+        FAVICON LINKS (SEO-Friendly)
+        -----------------------------------------------------------------------------
+        Explicit link tags with proper type and sizes attributes for Google indexing.
+        */}
+        <link rel="icon" href="/images/the-union-muay-thai-boxing-gym-favicon.png" type="image/png" sizes="192x192" />
+        <link rel="shortcut icon" href="/favicon.ico" sizes="any" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         {/* 
         -----------------------------------------------------------------------------
         JSON-LD INJECTION

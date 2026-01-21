@@ -24,7 +24,7 @@ export default function NotFound() {
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative h-12 w-12">
               <Image 
-                src="/images/the-union-muay-thai-boxing-gym-favicon.jpg" 
+                src="/images/the-union-muay-thai-boxing-gym-favicon.png" 
                 alt="The Union Muay Thai & Boxing Gym logo" 
                 width={48}
                 height={48}

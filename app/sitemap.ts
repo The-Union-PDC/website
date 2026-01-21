@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${imgPath}/the-union-muay-thai-boxing-gym-hero.jpg`,
         `${imgPath}/the-union-muay-thai-boxing-gym-og-image.jpg`,
         `${imgPath}/the-union-muay-thai-boxing-gym-logo.jpg`,
-        `${imgPath}/the-union-muay-thai-boxing-gym-favicon.jpg`,
+        `${imgPath}/the-union-muay-thai-boxing-gym-favicon.png`,
         `${imgPath}/the-union-exterior-parking-entrance-tiger-mural.jpg`,
         `${imgPath}/the-union-smoker-fighters-muay-thai-clinch.jpg`,
         `${imgPath}/the-union-smoker-ringside-spectator-crowd.jpg`,
