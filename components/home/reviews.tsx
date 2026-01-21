@@ -56,8 +56,8 @@ const SocialProof: React.FC<SocialProofProps> = ({ t, reviews }) => {
               <div className="grid grid-cols-2 gap-x-8 gap-y-4 font-teko text-xl md:text-2xl tracking-widest font-bold text-neutral-400">
                  <a href="https://share.google/j3kfylytwcjeZiCxV" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors flex items-center gap-2">GOOGLE</a>
                  <a href="https://www.tripadvisor.com/Attraction_Review-g150812-d10394285-Reviews-The_Union-Playa_del_Carmen_Yucatan_Peninsula.html" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors flex items-center gap-2">TRIPADVISOR</a>
-                 <a href="https://www.facebook.com/TheUnionMuayThaiPlayadelCarmen/reviews" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors flex items-center gap-2">FACEBOOK</a>
-                 <a href="https://www.yelp.com/biz/the-union-pdc-playa-del-carmen" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors flex items-center gap-2">YELP</a>
+                 <a href="https://web.facebook.com/theunionmuaythaiboxing/reviews" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors flex items-center gap-2">FACEBOOK</a>
+                 <a href="https://www.yelp.com/biz/the-union-muay-thai-y-boxing-gym-playa-del-carmen" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors flex items-center gap-2">YELP</a>
               </div>
             </div>
           </div>

@@ -52,9 +52,9 @@ const Legal = dynamic(() => import('@/components/layout/legal_bar'), {
 const getPlatformReviewUrl = (platform: 'Google' | 'Facebook' | 'TripAdvisor' | 'Yelp'): string => {
   const urls = {
     'Google': 'https://share.google/j3kfylytwcjeZiCxV',
-    'Facebook': 'https://www.facebook.com/TheUnionMuayThaiPlayadelCarmen/reviews',
+    'Facebook': 'https://facebook.com/theunionmuaythaiboxing/reviews',
     'TripAdvisor': 'https://www.tripadvisor.com/Attraction_Review-g150812-d10394285-Reviews-The_Union-Playa_del_Carmen_Yucatan_Peninsula.html',
-    'Yelp': 'https://www.yelp.com/biz/the-union-pdc-playa-del-carmen',
+    'Yelp': 'https://www.yelp.com/biz/the-union-muay-thai-y-boxing-gym-playa-del-carmen',
   };
   return urls[platform];
 };

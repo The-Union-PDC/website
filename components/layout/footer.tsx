@@ -62,16 +62,15 @@ const Footer: React.FC<FooterProps> = ({ t, scrollToSection, areasServed }) => {
   };
   
   const socials = [
-    { name: 'Facebook', url: 'https://www.facebook.com/TheUnionMuayThaiPlayadelCarmen', icon: <Facebook className="w-5 h-5" /> },
-    { name: 'Instagram', url: 'https://www.instagram.com/theunionpdc', icon: <Instagram className="w-5 h-5" /> },
-    { name: 'Youtube', url: 'https://www.youtube.com/@theunionpdc2197', icon: <Youtube className="w-5 h-5" /> },
+    { name: 'Facebook', url: 'https://www.facebook.com/theunionmuaythaiboxing', icon: <Facebook className="w-5 h-5" /> },
+    { name: 'Instagram', url: 'https://www.instagram.com/theunionmuaythaiboxing', icon: <Instagram className="w-5 h-5" /> },
+    { name: 'Youtube', url: 'https://www.youtube.com/@theunionmuaythaiboxing', icon: <Youtube className="w-5 h-5" /> },
     { name: 'TikTok', url: 'https://www.tiktok.com/@the.union.pdc', icon: <TikTokIcon className="w-5 h-5" /> },
-    { name: 'Pinterest', url: 'https://www.pinterest.com/theunionplayadelcarmen', icon: <PinterestIcon className="w-5 h-5" /> },
+    { name: 'Pinterest', url: 'https://www.pinterest.com/TheUnionMuayThaiBoxing', icon: <PinterestIcon className="w-5 h-5" /> },
     { name: 'Threads', url: 'https://www.threads.net/@theunionmuaythaiboxing', icon: <ThreadsIcon className="w-5 h-5" /> },
     { name: 'X', url: 'https://x.com/theuniongym', icon: <XIcon className="w-5 h-5" /> },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/company/the-union-muay-thai-boxing-gym', icon: <Linkedin className="w-5 h-5" /> },
   ];
-
   return (
     <footer id="footer" className="bg-neutral-950 border-t border-neutral-800 pt-24 pb-12">
       <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-12 mb-20">

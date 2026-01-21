@@ -174,16 +174,26 @@ const jsonLd = {
   "description": "Old-School Muay Thai & Boxing Gym in Playa del Carmen. Located on 10th Avenue (between 42nd and 44th Street), just 1 block West of the famous 5th Avenue strip. Home of the Loco Fighters.",
   // The Bridge: These link your old identities to the new one.
   "alternateName": [
-    "THE UNION",                      // Common colloquial name
-    "The Union Gym",
-    "The Union Gym in Playa del Carmen",
+    "THE UNION",                        // Common colloquial name
     "theunionpdc",                     // Matches the Twitter/Insta handle (people search this!)
+    "theuniongym",
+    "the.union.pdc",
+    "The Union Gym",
     "The Union PDC",                  // Most common legacy name
     "The union. pdc",                 // Matches specific legacy social handle
-    "THE UNION Muay Thai, Boxing, Physical Conditioning",
+    "theunionpdc2197",
+    "Union Boxing Gym",
+    "the-union-503589637",
     "The Union boxing gym",
+    "The union, Boxing gym",
+    "TheUnionMuayThaiBoxing",
+    "theunionplayadelcarmen",
+    "TheUnionMuayThaiPlayadelCarmen",
+    "the-union-pdc-playa-del-carmen",
     "The Union Muay Thai Boxing Gym",  // Common colloquial name
-    "The Union Muay Thai Playa del Carmen" // Strong SEO variation
+    "The Union Gym in Playa del Carmen",
+    "The Union Muay Thai Playa del Carmen", // Strong SEO variation
+    "THE UNION Muay Thai, Boxing, Physical Conditioning",
   ],
   // URL & CONTACT
   "telephone": "+529841474454",
@@ -253,21 +263,22 @@ const jsonLd = {
     "https://www.google.com/search?q=The+Union+Muay+Thai+%26+Boxing+Gym&kgmid=/g/11b70k49wp", // The KGID (Google's internal "Brain" ID for your entity)
     // --- Social Accounts ---
     // NOTE: When rebranding to @TheUnionMuayThaiBoxing, update these URLs.
-    "https://www.facebook.com/TheUnionMuayThaiPlayadelCarmen",
-    "https://www.instagram.com/theunionpdc",
-    "https://www.youtube.com/@theunionpdc2197",
-    "https://www.tiktok.com/@the.union.pdc",
     "https://share.google/j3kfylytwcjeZiCxV",
-    "https://www.pinterest.com/theunionplayadelcarmen/",
-    // --- Directories / Review Platforms ---
-    "https://www.tripadvisor.com/Attraction_Review-g150812-d10394285-Reviews-The_Union-Playa_del_Carmen_Yucatan_Peninsula.html",
-    "https://www.yelp.com/biz/the-union-pdc-playa-del-carmen",
-    "https://the-union-3.wheree.com/",
-    "https://www.yoys.mx/phone-52-9841474454-gimnasio-Playa-del-Carmen-MX308187.html",
-    // --- Inactive / Future (Uncomment when active & handles updated) ---
-    // "https://www.threads.net/@theunionmuaythaiboxing", 
+    "https://www.facebook.com/theunionmuaythaiboxing",
+    "https://www.instagram.com/theunionmuaythaiboxing",
+    "https://www.youtube.com/@theunionmuaythaiboxing",
+    "https://www.tiktok.com/@the.union.pdc",
+    "https://www.tiktok.com/@theunionmuaythaiboxing",
+    "https://www.pinterest.com/TheUnionMuayThaiBoxing",
+    "https://www.threads.com/@theunionmuaythaiboxing", 
     "https://x.com/theuniongym", 
     "https://www.linkedin.com/company/the-union-muay-thai-boxing-gym",
+    "https://www.tripadvisor.com/Profile/theunionmuaythai",
+    // --- Directories / Review Platforms ---
+    "https://www.tripadvisor.com/Attraction_Review-g150812-d10394285-Reviews-The_Union-Playa_del_Carmen_Yucatan_Peninsula.html",
+    "https://www.yelp.com/biz/the-union-muay-thai-y-boxing-gym-playa-del-carmen",
+    "https://the-union-3.wheree.com/",
+    "https://www.yoys.mx/phone-52-9841474454-gimnasio-Playa-del-Carmen-MX308187.html",
   ],
   "subjectOf": [
     // Editorial and news (social validation)
@@ -386,7 +397,10 @@ const jsonLd = {
       "@type": "Organization",
       "name": "Fairtex Muay Thai",
       "url": "https://www.fairtex.com"
-    }
+    },
+    "sameAs": [
+      "https://www.pinterest.com/theunion_big_mike"
+    ]
   },
   "member": [
     {
