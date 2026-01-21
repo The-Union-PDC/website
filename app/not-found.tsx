@@ -111,7 +111,7 @@ export default function NotFound() {
             Est. 2012. Old-School Muay Thai & Boxing.
           </p>
           <p className="mt-4 text-sm text-neutral-600">
-            © 2025 The Union Muay Thai & Boxing Gym. All rights reserved.
+            © 2026 The Union Muay Thai & Boxing Gym. All rights reserved.
           </p>
         </div>
       </footer>

@@ -154,6 +154,6 @@ The site uses Tailwind CSS. Custom colors and fonts are defined in:
 
 ## 📄 License & Credits
 
-© 2025 The Union Muay Thai & Boxing Gym. All rights reserved.
+© 2026 The Union Muay Thai & Boxing Gym. All rights reserved.
 
 Built by and for Loco Fighters.
