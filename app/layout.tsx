@@ -13,6 +13,8 @@ import { Inter, Teko } from "next/font/google";
 import localFont from "next/font/local";
 // Script: Optimized loader for 3rd party tools (GA4, Pixel) so they don't slow down the page.
 import Script from "next/script";
+// Speed Insights: Vercel's Web Vitals monitoring for performance metrics.
+import { SpeedInsights } from "@vercel/speed-insights/next";
 // Globals: The "Laws of Physics" for the site (Tailwind directives, scroll behavior).
 import "./globals.css";
 // -----------------------------------------------------------------------------
@@ -817,6 +819,8 @@ export default function RootLayout({
         Everything above this line (Navbar, Scripts, SEO) wraps around your page.
         */}
         <main>{children}</main>
+        {/* Speed Insights: Vercel Web Vitals monitoring for real-time performance metrics */}
+        <SpeedInsights />
       </body>
     </html>
   );
