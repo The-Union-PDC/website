@@ -15,6 +15,8 @@ import localFont from "next/font/local";
 import Script from "next/script";
 // Speed Insights: Vercel's Web Vitals monitoring for performance metrics.
 import { SpeedInsights } from "@vercel/speed-insights/next";
+// Analytics: Vercel Web Analytics for tracking user behavior and page performance.
+import { Analytics } from "@vercel/analytics/next";
 // Globals: The "Laws of Physics" for the site (Tailwind directives, scroll behavior).
 import "./globals.css";
 // -----------------------------------------------------------------------------
@@ -821,6 +823,8 @@ export default function RootLayout({
         <main>{children}</main>
         {/* Speed Insights: Vercel Web Vitals monitoring for real-time performance metrics */}
         <SpeedInsights />
+        {/* Analytics: Vercel Web Analytics for tracking user behavior and interactions */}
+        <Analytics />
       </body>
     </html>
   );
