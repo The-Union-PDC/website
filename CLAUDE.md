@@ -63,3 +63,40 @@ Edit `app/data/text_translations.ts` - add entries to both `en` and `es-MX` obje
 
 ### Smooth Scroll
 Sections use `id` attributes. `scroll-padding-top: 5rem` in globals.css accounts for fixed navbar.
+
+---
+
+## Slash Commands
+
+| Command | Description |
+|---------|-------------|
+| `/session-start` | Orient: load context, verify state, show next tasks |
+| `/session-close` | End session: reflect, log, security check, update plan, verify |
+| `/status` | Quick check: top priorities, last session, health score |
+| `/learn` | Capture lessons into worklog/LEARNINGS.md + optionally CLAUDE.md |
+| `/simplify` | Remove/DRY/KISS audit for code and docs |
+| `/import-context` | Import structured context from Chat/Cowork into project docs |
+| `/seo-audit` | SEO audit: local SEO, bilingual parity, schema, technical checks |
+
+## Session Management
+
+### Worklog Structure
+```
+worklog/
+  PLAN.md          # Task tracker and priorities
+  SESSION-LOG.md   # Chronological session entries
+  LEARNINGS.md     # Patterns and anti-patterns from project work
+  sessions/        # (reserved for session artifacts)
+```
+
+### Session Flow
+1. **Start:** Run `/session-start` to load context and see next tasks
+2. **Work:** Execute tasks, capture decisions
+3. **End:** Run `/session-close` to reflect, log, security check, and update plan
+
+### Quick Check
+Run `/status` for a lightweight health check between sessions.
+
+## Lessons Learned
+
+(captured via `/learn` and `/session-close`)
