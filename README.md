@@ -27,7 +27,7 @@ The site works in both **English** and **Spanish** - users can switch languages 
 ## 📁 Project Structure
 
 ```
-the-union-website/
+the-union/website/
 ├── app/                          # Main application folder (Next.js requirement)
 │   ├── page.tsx                  # Homepage (the main page you see)
 │   ├── layout.tsx                # Wrapper for all pages (fonts, metadata, global settings)

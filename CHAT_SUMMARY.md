@@ -127,7 +127,7 @@ the-union-website/
 
 ## 🚀 Next Steps for New Chat Session
 
-1. **Verify workspace**: Confirm `/Users/jeffersonsanchex/the-union-website` is open in Cursor
+1. **Verify workspace**: Confirm `/Users/jeffersonsanchex/Projects/the-union/website` is open in Cursor
 2. **Check branch**: Ensure on `upgrade/framework-updates` branch
 3. **Begin Tailwind v4 migration**:
    - Install Tailwind v4 and PostCSS plugin
