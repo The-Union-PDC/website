@@ -2,6 +2,16 @@ import { Language } from './types';
 
 export const translations: Record<Language, any> = {
   en: {
+    meta: {
+      title: 'Muay Thai & Boxing Gym Playa del Carmen | The Union',
+      description: 'Train old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike at the Union gym. All levels welcome. Near 5th Ave. Join the Loco Fighters!',
+      ogDescription: 'Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels.',
+      keywords: [
+        'Muay Thai Playa del Carmen', 'Boxing Gym Mexico', 'Kickboxing Riviera Maya', 'Coach Big Mike', 'Coach Miguel Valdez', 'Boxeo Playa del Carmen',
+        'Escuela de Boxeo', 'Muay Thai México', 'Artes Marciales Quintana Roo', 'Thai Boxing Mexico', 'Self Defense Classes', 'Combat Sports Gym',
+        'Kids Boxing Playa del Carmen', 'Beginner Muay Thai', 'Fight Camp',
+      ],
+    },
     hero: {
       title: "THE UNION MUAY THAI & BOXING GYM",
       subtitle: "Old-School Training in Playa del Carmen",
@@ -110,11 +120,20 @@ export const translations: Record<Language, any> = {
     }
   },
   'es-MX': {
+    meta: {
+      title: 'Gimnasio de Muay Thai y Boxeo en Playa del Carmen | The Union',
+      description: 'Entrena Muay Thai y Boxeo auténtico en Playa del Carmen con el Coach Big Mike en The Union. Todos los niveles. Cerca de la 5ta Avenida. ¡Únete!',
+      ogDescription: 'Entrena Muay Thai y Boxeo auténtico de la vieja escuela en Playa del Carmen con el Coach Big Mike. Acondicionamiento real y técnica para todos los niveles.',
+      keywords: [
+        'Muay Thai Playa del Carmen', 'Boxeo Playa del Carmen', 'Gimnasio de Boxeo México', 'Coach Big Mike', 'Gimnasio de Muay Thai',
+        'Artes Marciales Quintana Roo', 'Kickboxing Riviera Maya', 'Escuela de Boxeo Playa del Carmen', 'Boxeo para Niños Playa del Carmen',
+        'Muay Thai para Principiantes', 'Gimnasio de Pelea México', 'Defensa Personal Playa del Carmen',
+      ],
+    },
     hero: {
       title: "THE UNION GIMNASIO DE MUAY THAI & BOXEO",
       subtitle: "La Vieja Escuela en Playa del Carmen",
       bookCta: "Reserva Tu Sesión",
-      fightCampCta: "Info Fight Camp",
       dropInCta: "¿De Visita? Ven Hoy",
     },
     nav: {
@@ -215,9 +234,9 @@ export const translations: Record<Language, any> = {
       est: "Est. 2012. Muay Thai y Boxeo de la Vieja Escuela.",
       quickLinks: "Enlaces",
       areasServed: "Zonas",
-      copyrightLine1: "2026 The Union Muay Thai & Boxing Gym.",
-      copyrightLine2: "Todos los derechos reservados.",
+      copyright: "2026 The Union Muay Thai & Boxing Gym. Todos los derechos reservados.",
       designCredit: "Hecho por y para Loco Fighters - Jefferson G. Sanchez.",
+      singleLineLegal: true,
     }
   }
 };

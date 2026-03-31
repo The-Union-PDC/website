@@ -7,6 +7,7 @@
 // and gives you autocomplete options for OpenGraph and Twitter cards.
 // Metadata: Provides strict typing for SEO tags (prevents typos like 'titel').
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 // Google Fonts: We load these from Vercel's optimized CDN.
 import { Inter, Teko } from "next/font/google";
 // Local Font: Loads your custom "Los Banditos" file from /app/fonts.
@@ -58,14 +59,10 @@ const banditos = localFont({
 // TYPE: ': Metadata' enforces strict rules so you don't make typos 
 // (e.g., it will flag an error if you type 'titel' instead of 'title').
 // SCOPE: Since this is in the Root Layout, these tags apply to the WHOLE site.
+// Shared metadata — page-specific SEO (title, description, OG, hreflang)
+// is handled by generateMetadata in app/[lang]/page.tsx
 export const metadata: Metadata = {
-  // BASE URL:
-  // Next.js needs this to turn relative paths (like '/image.jpg') into 
-  // absolute URLs (like 'https://site.com/image.jpg') for SEO tags.
   metadataBase: new URL('https://www.theunionmuaythaiboxing.com'),
-  alternates: {
-    canonical: '/',
-  },
   robots: {
     index: true,
     follow: true,
@@ -78,87 +75,22 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  //  CORE SEO:
-  // Title: Appears in the browser tab and the big blue link on Google. (Max 60 chars)
-  title: "Muay Thai & Boxing Gym Playa del Carmen | The Union",
-  // Description: The gray text under the link on Google. (Max 160 chars)
-  description: "Train old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike at the Union gym. All levels welcome. Near 5th Ave. Join the Loco Fighters!",
-  // Canonical URL
-
-  // KEYWORDS:
-  // While Google Ranking ignores this, smaller search engines and directories 
-  // still scan it. Good for specific niche categorization.
-  keywords: [
-    "Muay Thai Playa del Carmen", "Boxing Gym Mexico", "Kickboxing Riviera Maya", "Coach Big Mike", "Coach Miguel Valdez", "Boxeo Playa del Carmen", 
-    "Escuela de Boxeo", "Muay Thai México", "Artes Marciales Quintana Roo", "Thai Boxing Mexico", "Self Defense Classes", "Combat Sports Gym", 
-    "Kids Boxing Playa del Carmen", "Beginner Muay Thai", "Fight Camp"
-  ],
-  // OPEN GRAPH (Social Sharing):
-  // This controls how your link looks when shared on Facebook, WhatsApp, LinkedIn, iMessage.
-  openGraph: {
-    title: "Muay Thai & Boxing Gym Playa del Carmen | The Union",
-    description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels.",
-    url: 'https://www.theunionmuaythaiboxing.com',
-    siteName: 'The Union Muay Thai & Boxing Gym',
-    // The image people see in the link preview. MUST be 1200x630px for best results. 50-60 char title, 110-160 description, CTA/Headline.
-    images: [
-      {
-        url: 'https://www.theunionmuaythaiboxing.com/images/the-union-muay-thai-boxing-gym-og-image.jpg', // 1200x630px
-        width: 1200,
-        height: 630,
-        alt: 'The Union Muay Thai Gym Ring and Logo', // Update alt text
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  // TWITTER / X CARD:
-  // Specifically controls the preview on X (Twitter).
-  // 'summary_large_image' ensures you get the big photo card, not a tiny thumbnail.
-  twitter: {
-    card: 'summary_large_image',
-    title: "Muay Thai & Boxing Gym Playa del Carmen | The Union",
-    description: "Train authentic, old-school Muay Thai and Boxing in Playa del Carmen with Coach Big Mike. Authentic fight conditioning and technique for all skill levels.",
-    images: ['https://www.theunionmuaythaiboxing.com/images/the-union-muay-thai-boxing-gym-og-image.jpg'],
-  },
-  // ICONS:
-  // Controls the tiny logos in the browser.
   icons: {
-    // The "Old School" fallback (browsers find this automatically if in /public, but listing it is safe)
     shortcut: '/favicon.ico',
-    // The iPhone/iPad Home Screen Icon
     apple: '/apple-touch-icon.png',
   },
-  // --------------------------------------------------------------------
-  // OWNERSHIP VERIFICATION TAGS (DNS METHOD RECOMMENDED)
-  // --------------------------------------------------------------------
-  // We have commented this out. It is cleaner to verify via DNS (Namecheap).
-  // If you must use Meta Tags, uncomment the lines below and paste your IDs.
-  // Next.js automatically turns these into <meta name="..." content="..." /> tags.
-  // Replace the text inside the quotes ("...") with your actual codes.
-  /*
-  verification: {
-    // Google Search Console (HTML Tag method)
-    google: "Paste_Your_GSC_ID_Here",
-    
-    // Other Services (Bing/Yahoo,Ahrefs, Pinterest, Facebook, TikTok, LinkedIn, Yandex)
-    other: {
-      "msvalidate.01": "Paste_Your_Bing_ID_Here",
-      "ahrefs-site-verification": "Paste_Your_Ahrefs_ID_Here", 
-      "p:domain_verify": "Paste_Your_Pinterest_ID_Here", 
-      "facebook-domain-verification": "Paste_Your_Facebook_ID_Here", 
-      "tiktok-site-verification": "Paste_Your_TikTok_ID_Here", 
-      "linkedin-site-verification": "Paste_Your_LinkedIn_ID_Here", 
-      "yandex-verification": "Paste_Your_Yandex_ID_Here", // For Russian/Eastern Euro Tourists
-    },
-  },
-  */
 };
 // -----------------------------------------------------------------------------
 // JSON-LD SCHEMA / STRUCTURED DATA
 // -----------------------------------------------------------------------------
 // This helps Google "understand" the business (Address, Reviews, Socials).
-const jsonLd = {
+// Locale-aware: WebPage entity adjusts per language.
+function getJsonLd(locale: string) {
+  const isSpanish = locale === 'es';
+  const baseUrl = 'https://www.theunionmuaythaiboxing.com';
+  const pageUrl = isSpanish ? `${baseUrl}/es` : baseUrl;
+
+  return {
   "@context": "https://schema.org",
   "@graph": [
   // ENTITY 1: THE PHYSICAL GYM
@@ -433,7 +365,7 @@ const jsonLd = {
         "https://www.linkedin.com/in/jeffersonsanchez/",
         "https://github.com/jefferson-g-sanchez",
         "https://www.crunchbase.com/person/jefferson-sanchez-4ef2",
-        "https://wwww.jeffersonsanchez.com/",
+        "https://www.jeffersonsanchez.com/",
         "https://scholar.google.com/citations?user=VuwniGQAAAAJ",
         "https://orcid.org/0009-0004-9437-0498",
         "https://mit.academia.edu/jeffersonsanchez",
@@ -523,19 +455,24 @@ const jsonLd = {
     "creator": { "@id": "https://jeffersonsanchez.com/#person" },
     // Links this site to the main topic (The Gym)
   },
-    // THE WEB PAGE (The home page)
+    // THE WEB PAGE (The home page — locale-aware)
     {
       "@type": "WebPage",
-      "@id": "https://www.theunionmuaythaiboxing.com/#webpage",
-      "url": "https://www.theunionmuaythaiboxing.com",
-      "name": "Muay Thai & Boxing Gym Playa del Carmen | The Union",
+      "@id": `${pageUrl}/#webpage`,
+      "url": pageUrl,
+      "inLanguage": isSpanish ? "es-MX" : "en",
+      "name": isSpanish
+        ? "Gimnasio de Muay Thai y Boxeo en Playa del Carmen | The Union"
+        : "Muay Thai & Boxing Gym Playa del Carmen | The Union",
       "isPartOf": { "@id": "https://www.theunionmuaythaiboxing.com/#website" },
       "about": { "@id": "https://www.theunionmuaythaiboxing.com/#gym" },
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "/images/the-union-exterior-parking-entrance-tiger-mural.jpg"
       },
-      "description": "Authentic Fairtex Lineage Muay Thai and Professional Boxing in Playa del Carmen."
+      "description": isSpanish
+        ? "Muay Thai y Boxeo auténtico con linaje Fairtex en Playa del Carmen."
+        : "Authentic Fairtex Lineage Muay Thai and Professional Boxing in Playa del Carmen."
     },
 // --- THE FAQ ENTITY ---
 {
@@ -601,7 +538,7 @@ const jsonLd = {
   }
   }
 ]
-};
+};}
 // -----------------------------------------------------------------------------
 // ROOT LAYOUT COMPONENT
 // -----------------------------------------------------------------------------
@@ -616,16 +553,19 @@ const jsonLd = {
  * - Configures analytics scripts (commented out, ready to enable)
  * - Wraps all page content
  */
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Read locale from middleware header for dynamic <html lang>
+  const headersList = await headers();
+  const locale = headersList.get('x-locale') || 'en';
+  const htmlLang = locale === 'es' ? 'es-MX' : 'en';
+  const jsonLd = getJsonLd(locale);
+
   return (
-    // <html lang="en">: Essential for accessibility (screen readers).
-    // className="scroll-smooth": Enables the nice gliding effect when clicking 
-    // Anchor Links in the Navbar (e.g., clicking "Location" slides down instead of snapping).
-    <html lang="en" className="scroll-smooth">
+    <html lang={htmlLang} className="scroll-smooth">
       <head>
         {/* 
         -----------------------------------------------------------------------------
@@ -841,7 +781,7 @@ export default function RootLayout({
         The {children} prop is where the content from 'app/page.tsx' is inserted.
         Everything above this line (Navbar, Scripts, SEO) wraps around your page.
         */}
-        <main>{children}</main>
+        {children}
         {/* Speed Insights: Vercel Web Vitals monitoring for real-time performance metrics */}
         <SpeedInsights />
         {/* Analytics: Vercel Web Analytics for tracking user behavior and interactions */}

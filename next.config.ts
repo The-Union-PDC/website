@@ -26,6 +26,12 @@ const nextConfig: NextConfig = {
   },
   // Enable compression
   compress: true,
+  // Rewrite / to /en so the [lang] dynamic segment resolves for English
+  async rewrites() {
+    return [
+      { source: '/', destination: '/en' },
+    ];
+  },
 };
 
 export default nextConfig;

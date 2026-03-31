@@ -1,16 +1,17 @@
 import React, { useState, useRef } from 'react';
 import { Mail, Menu, X, Copy, Check, ExternalLink } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Language } from '@/app/data/types';
 
 interface NavbarProps {
   lang: Language;
-  toggleLang: () => void;
+  locale: 'en' | 'es';
   scrollToSection: (id: string) => void;
   t: any;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t }) => {
+const Navbar: React.FC<NavbarProps> = ({ lang, locale, scrollToSection, t }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [shouldRenderMenu, setShouldRenderMenu] = useState(false);
   const [showEmailModal, setShowEmailModal] = useState(false);
@@ -78,14 +79,15 @@ const Navbar: React.FC<NavbarProps> = ({ lang, toggleLang, scrollToSection, t })
 
           {/* Action Buttons */}
           <div className="flex items-center space-x-1.5 sm:space-x-4">
-            <button 
-              onClick={toggleLang}
-              aria-label="Toggle language"
+            <Link
+              href={locale === 'en' ? '/es' : '/'}
+              scroll={false}
+              aria-label={locale === 'en' ? 'Cambiar a español' : 'Switch to English'}
               className="flex items-center justify-center gap-0.5 sm:gap-1.5 font-teko text-base sm:text-lg hover:text-muay-red transition-colors border border-neutral-700 w-8 h-8 sm:w-16 sm:h-10 rounded bg-neutral-900 min-h-[32px] sm:min-h-[44px]"
             >
-              <span className="text-base sm:text-xl leading-none flex items-center">{lang === 'en' ? '🇺🇸' : '🇲🇽'}</span>
-              <span className="hidden sm:inline leading-none flex items-center text-sm sm:text-base">{lang === 'en' ? 'EN' : 'MX'}</span>
-            </button>
+              <span className="text-base sm:text-xl leading-none flex items-center">{locale === 'en' ? '🇲🇽' : '🇺🇸'}</span>
+              <span className="hidden sm:inline leading-none flex items-center text-sm sm:text-base">{locale === 'en' ? 'ES' : 'EN'}</span>
+            </Link>
             <a 
               href="mailto:theunionpdc@gmail.com?subject=Join%20The%20Union&body=Hello,%20I%20would%20like%20to%20join%20The%20Union%20Muay%20Thai%20%26%20Boxing%20Gym."
               onClick={(e) => {

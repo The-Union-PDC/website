@@ -72,39 +72,23 @@ const Legal: React.FC<LegalProps> = ({ t }) => {
     return <span>{text}</span>;
   };
 
-  // Check if copyrightLine2 exists (Spanish) or use copyright (English)
-  const hasCopyrightLine2 = t.footer.copyrightLine2 !== undefined;
-
   return (
     <div className="bg-neutral-950 border-t border-neutral-900 py-12 text-center">
       <div className="max-w-7xl mx-auto px-4">
-        {hasCopyrightLine2 ? (
-          // Spanish: 3 lines
-          <>
-            {/* Copyright line 1 */}
-            <p className="text-white text-[10px] md:text-xs uppercase font-bold tracking-[0.3em] max-w-2xl mx-auto">
-              {parseCopyrightText(t.footer.copyrightLine1)}
-            </p>
-            {/* Copyright line 2 */}
-            <p className="text-white text-[10px] md:text-xs uppercase font-bold tracking-[0.3em] max-w-2xl mx-auto mt-2">
-              {parseCopyrightText(t.footer.copyrightLine2)}
-            </p>
-            {/* Design credit line */}
-            <p className="text-white text-[10px] md:text-xs uppercase font-bold tracking-[0.3em] max-w-2xl mx-auto mt-2">
-              {parseDesignCredit(t.footer.designCredit)}
-            </p>
-          </>
+        {t.footer.singleLineLegal ? (
+          <p className="text-white text-[10px] md:text-xs uppercase font-bold tracking-[0.3em] max-w-2xl mx-auto">
+            {parseCopyrightText(t.footer.copyright)}{' '}{parseDesignCredit(t.footer.designCredit)}
+          </p>
         ) : (
-          // English: 2 lines
           <>
-            {/* Copyright line */}
             <p className="text-white text-[10px] md:text-xs uppercase font-bold tracking-[0.3em] max-w-2xl mx-auto">
               {parseCopyrightText(t.footer.copyright)}
             </p>
-            {/* Design credit line */}
-            <p className="text-white text-[10px] md:text-xs uppercase font-bold tracking-[0.3em] max-w-2xl mx-auto mt-2">
-              {parseDesignCredit(t.footer.designCredit)}
-            </p>
+            {t.footer.designCredit && (
+              <p className="text-white text-[10px] md:text-xs uppercase font-bold tracking-[0.3em] max-w-2xl mx-auto mt-0.5">
+                {parseDesignCredit(t.footer.designCredit)}
+              </p>
+            )}
           </>
         )}
       </div>
